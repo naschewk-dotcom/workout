@@ -26,6 +26,9 @@
       --done: #15803D;
       --done-bg: #ECFDF3;
       --done-border: #BBF7D0;
+      --work: #C2410C;
+      --work-bg: #FFF7ED;
+      --work-border: #FED7AA;
       --danger: #B91C1C;
       --radius-lg: 14px;
       --radius-md: 10px;
@@ -50,6 +53,9 @@
       --done: #22C55E;
       --done-bg: #132A1C;
       --done-border: #1E462E;
+      --work: #FB923C;
+      --work-bg: #2B1A10;
+      --work-border: #5A3117;
       --danger: #F87171;
       --timer-bg: #22221F;
       --timer-text: #F2F2EE;
@@ -75,12 +81,10 @@
 
     body {
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
 
     .container {
       max-width: 720px;
@@ -93,8 +97,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .brand h1 {
@@ -106,7 +110,7 @@
 
     .brand p {
       margin: 2px 0 0;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
     }
 
@@ -121,32 +125,29 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: var(--radius-md);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-    }
-
-    .icon-btn:active {
-      transform: scale(0.97);
-    }
-
-    .icon-btn.muted {
-      color: var(--text-tertiary);
+    .icon-btn:hover { border-color: var(--border-strong); }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.muted { color: var(--text-tertiary); }
+    .icon-btn.active-lock {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done);
     }
 
     /* Segmented View Switch */
     .segmented {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--surface-muted);
       padding: 3px;
       border-radius: var(--radius-md);
@@ -159,9 +160,9 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 550;
-      padding: 8px 12px;
+      padding: 8px 8px;
       border-radius: 7px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
@@ -178,7 +179,7 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .day-pill {
@@ -197,11 +198,7 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .day-pill .d-short {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
+    .day-pill .d-short { font-size: 13px; font-weight: 600; }
     .day-pill .d-tag {
       font-size: 10px;
       color: var(--text-secondary);
@@ -210,44 +207,24 @@
       text-overflow: ellipsis;
       max-width: 100%;
     }
-
     .day-pill .d-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--border-strong);
     }
-
-    .day-pill.partial .d-dot {
-      background: var(--text-secondary);
-    }
-
-    .day-pill.done .d-dot {
-      background: var(--done);
-    }
-
+    .day-pill.partial .d-dot { background: var(--text-secondary); }
+    .day-pill.done .d-dot { background: var(--done); }
     .day-pill.active {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-text);
     }
+    .day-pill.active .d-tag { color: var(--accent-text); opacity: 0.78; }
+    .day-pill.active .d-dot { background: var(--accent-text); opacity: 0.4; }
+    .day-pill.active.done .d-dot { background: var(--done); opacity: 1; }
 
-    .day-pill.active .d-tag {
-      color: var(--accent-text);
-      opacity: 0.78;
-    }
-
-    .day-pill.active .d-dot {
-      background: var(--accent-text);
-      opacity: 0.4;
-    }
-
-    .day-pill.active.done .d-dot {
-      background: var(--done);
-      opacity: 1;
-    }
-
-    /* Summary Card + Stopwatch */
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -258,16 +235,15 @@
 
     .day-header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .day-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 650;
       letter-spacing: -0.015em;
     }
@@ -278,10 +254,7 @@
       color: var(--text-secondary);
     }
 
-    .progress-wrap {
-      margin-top: 4px;
-    }
-
+    .progress-wrap { margin-top: 4px; }
     .progress-row {
       display: flex;
       justify-content: space-between;
@@ -289,14 +262,12 @@
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
-
     .progress-track {
       height: 6px;
       background: var(--surface-muted);
       border-radius: 99px;
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
       background: var(--done);
@@ -314,30 +285,17 @@
       margin-top: 14px;
       border-top: 1px solid var(--border);
     }
-
-    .sw-left {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .sw-left { display: flex; flex-direction: column; }
     .sw-label {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-tertiary);
     }
+    .sw-time { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
+    .sw-controls { display: flex; gap: 6px; }
 
-    .sw-time {
-      font-size: 22px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-
-    .sw-controls {
-      display: flex;
-      gap: 6px;
-    }
-
+    /* Buttons */
     .btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -351,37 +309,38 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
-
-    .btn:hover {
-      border-color: var(--border-strong);
-    }
-
+    .btn:hover { border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.4; cursor: default; }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-text);
     }
-
-    .btn-primary:hover {
-      opacity: 0.92;
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-done {
+      background: var(--done);
+      border-color: var(--done);
+      color: #FFFFFF;
     }
-
+    .btn-done:hover { opacity: 0.92; }
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--border);
+    }
     .btn-ghost {
       border-color: transparent;
       background: transparent;
       color: var(--text-secondary);
       padding: 6px 8px;
     }
+    .btn-ghost:hover { background: var(--surface-muted); color: var(--text); }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
 
-    .btn-ghost:hover {
-      background: var(--surface-muted);
-      color: var(--text);
-    }
-
-    /* Phase (Warmup / Cooldown) Check Row */
+    /* Phase Row */
     .phase-row {
       display: flex;
       align-items: flex-start;
@@ -389,7 +348,6 @@
       cursor: pointer;
       user-select: none;
     }
-
     .check-box {
       width: 22px;
       height: 22px;
@@ -404,86 +362,69 @@
       transition: all 0.15s ease;
       color: transparent;
     }
-
     .phase-row.checked .check-box {
       background: var(--done);
       border-color: var(--done);
       color: #FFFFFF;
     }
-
     .phase-row.checked .phase-title {
       text-decoration: line-through;
       color: var(--text-tertiary);
     }
-
-    .phase-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0 0 2px;
-    }
-
-    .phase-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin: 0;
-    }
+    .phase-title { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+    .phase-desc { font-size: 13px; color: var(--text-secondary); margin: 0; }
 
     /* Exercise Card */
     .ex-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
     }
-
     .ex-num {
       font-size: 12px;
       font-weight: 600;
       color: var(--text-tertiary);
       margin-bottom: 2px;
     }
-
     .ex-name {
       margin: 0;
       font-size: 16px;
       font-weight: 650;
       letter-spacing: -0.01em;
     }
-
     .ex-specs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
-
     .spec-pill {
       font-size: 12px;
       font-weight: 550;
       color: var(--text-secondary);
       background: var(--surface-muted);
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
-    }
-
-    .spec-pill.rest-trigger {
-      cursor: pointer;
       border: 1px solid transparent;
       font-family: inherit;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
-
-    .spec-pill.rest-trigger:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
+    .spec-pill.clickable { cursor: pointer; }
+    .spec-pill.clickable:hover { border-color: var(--border-strong); color: var(--text); }
+    .spec-pill.work-pill {
+      background: var(--work-bg);
+      border-color: var(--work-border);
+      color: var(--work);
     }
 
+    /* Single-Tap Set Buttons (v1 style) */
     .sets-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
       gap: 8px;
       margin: 12px 0 8px;
     }
@@ -504,37 +445,23 @@
       transition: all 0.15s ease;
     }
 
-    .set-btn:hover {
-      border-color: var(--border-strong);
-    }
-
-    .set-btn .s-num {
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .set-btn .s-reps {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
+    .set-btn:hover { border-color: var(--border-strong); }
+    .set-btn:active { transform: scale(0.98); }
+    .set-btn .s-num { font-size: 11px; color: var(--text-secondary); }
+    .set-btn .s-reps { font-size: 13px; font-weight: 600; }
     .set-btn.checked {
       background: var(--done-bg);
       border-color: var(--done-border);
       color: var(--done);
     }
+    .set-btn.checked .s-num { color: var(--done); }
 
-    .set-btn.checked .s-num {
-      color: var(--done);
-    }
-
-    /* Collapsible Technique & Progression */
+    /* Collapsible Technique */
     details.tip-box {
       margin-top: 8px;
       border-top: 1px solid var(--border);
-      padding-top: 8px;
+      padding-top: 9px;
     }
-
     details.tip-box summary {
       list-style: none;
       cursor: pointer;
@@ -546,27 +473,29 @@
       justify-content: space-between;
       user-select: none;
     }
-
-    details.tip-box summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.tip-box summary .chev {
-      transition: transform 0.2s ease;
-    }
-
-    details.tip-box[open] summary .chev {
-      transform: rotate(180deg);
-    }
+    details.tip-box summary::-webkit-details-marker { display: none; }
+    details.tip-box summary .chev { transition: transform 0.2s ease; }
+    details.tip-box[open] summary .chev { transform: rotate(180deg); }
 
     .tip-content {
       margin: 8px 0 2px;
       font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
-    /* Week Overview Mode */
+    /* Finish Day CTA */
+    .finish-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .finish-text h4 { margin: 0; font-size: 14.5px; font-weight: 650; }
+    .finish-text p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+
+    /* Week Overview */
     .week-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -576,11 +505,7 @@
       cursor: pointer;
       transition: border-color 0.15s ease;
     }
-
-    .week-card:hover {
-      border-color: var(--border-strong);
-    }
-
+    .week-card:hover { border-color: var(--border-strong); }
     .week-card-top {
       display: flex;
       justify-content: space-between;
@@ -588,24 +513,9 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-
-    .week-card-title {
-      font-size: 15px;
-      font-weight: 650;
-      margin: 0;
-    }
-
-    .week-card-badge {
-      font-size: 12px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .week-card-badge.is-done {
-      color: var(--done);
-      font-weight: 600;
-    }
-
+    .week-card-title { font-size: 15px; font-weight: 650; margin: 0; }
+    .week-card-badge { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+    .week-card-badge.is-done { color: var(--done); font-weight: 600; }
     .week-ex-list {
       margin: 0;
       padding: 0;
@@ -614,7 +524,6 @@
       flex-direction: column;
       gap: 4px;
     }
-
     .week-ex-item {
       display: flex;
       justify-content: space-between;
@@ -622,14 +531,233 @@
       font-size: 13px;
       color: var(--text-secondary);
     }
+    .week-ex-item span:first-child { color: var(--text); }
+    .week-ex-item span:last-child { white-space: nowrap; }
 
-    .week-ex-item span:first-child {
+    /* History & Real Monthly Calendar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 22px; font-weight: 700; line-height: 1.15; }
+    .stat-lbl { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cal-month-title {
+      font-size: 15.5px;
+      font-weight: 650;
+      margin: 0;
+      text-transform: capitalize;
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cal-nav-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      height: 30px;
+      min-width: 30px;
+      padding: 0 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-nav-btn:hover { border-color: var(--border-strong); background: var(--surface-muted); }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-tertiary);
     }
 
-    .week-ex-item span:last-child {
-      white-space: nowrap;
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
     }
+
+    .cal-cell {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      aspect-ratio: 1 / 1;
+      max-height: 44px;
+      width: 100%;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .cal-cell:hover { background: var(--surface-muted); }
+    .cal-cell.empty { pointer-events: none; cursor: default; }
+    .cal-cell.future { color: var(--text-tertiary); }
+    .cal-cell.has-workout {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done);
+      font-weight: 650;
+    }
+    .cal-cell.is-today {
+      border-color: var(--text);
+      font-weight: 700;
+    }
+    .cal-cell.is-selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 650;
+    }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--done);
+    }
+    .cal-cell.is-selected .cal-dot { background: var(--done); }
+
+    .cal-selected-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .cal-selected-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cal-selected-date {
+      font-size: 13.5px;
+      font-weight: 650;
+      margin: 0;
+    }
+
+    .hist-item {
+      border-top: 1px solid var(--border);
+      padding: 11px 0;
+    }
+    .hist-item:first-child { border-top: none; padding-top: 0; }
+    .hist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .hist-title { font-size: 14.5px; font-weight: 600; margin: 0; }
+    .hist-sub { font-size: 12px; color: var(--text-secondary); margin: 2px 0 0; }
+    .hist-ex {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hist-ex strong { color: var(--text); font-weight: 550; }
+
+    /* Backup Card */
+    .backup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Edit Mode Controls */
+    .edit-banner {
+      background: var(--surface-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .edit-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .field input, .field textarea {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { resize: vertical; min-height: 64px; }
 
     /* Footer Actions & Progression */
     .footer-actions {
@@ -637,8 +765,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 8px;
-      margin-bottom: 16px;
+      margin-top: 4px;
+      margin-bottom: 14px;
     }
 
     .prog-list {
@@ -650,14 +778,10 @@
       flex-direction: column;
       gap: 8px;
     }
+    .prog-list strong { color: var(--text); font-weight: 600; }
 
-    .prog-list strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Sticky Bottom Rest Timer Bar */
-    .rest-bar {
+    /* Sticky Bottom Timer Bar */
+    .timer-bar {
       position: fixed;
       left: 0;
       right: 0;
@@ -670,12 +794,8 @@
       transform: translateY(120%);
       transition: transform 0.22s ease;
     }
-
-    .rest-bar.visible {
-      transform: translateY(0);
-    }
-
-    .rest-inner {
+    .timer-bar.visible { transform: translateY(0); }
+    .timer-inner {
       pointer-events: auto;
       width: 100%;
       max-width: 688px;
@@ -683,12 +803,11 @@
       color: var(--timer-text);
       border-radius: var(--radius-lg);
       padding: 12px 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       position: relative;
     }
-
-    .rest-progress {
+    .timer-progress {
       position: absolute;
       left: 0;
       top: 0;
@@ -696,38 +815,23 @@
       background: var(--done);
       transition: width 0.2s linear;
     }
-
-    .rest-row {
+    .timer-inner.mode-work .timer-progress { background: #FB923C; }
+    .timer-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-
-    .rest-info {
-      min-width: 0;
-    }
-
-    .rest-label {
+    .timer-info { min-width: 0; }
+    .timer-label {
       font-size: 11px;
       color: var(--timer-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .rest-clock {
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .rest-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .timer-clock { font-size: 24px; font-weight: 700; line-height: 1.15; }
+    .timer-btns { display: flex; align-items: center; gap: 6px; }
     .r-btn {
       appearance: none;
       border: none;
@@ -740,11 +844,7 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
     }
-
-    .r-btn:active {
-      opacity: 0.8;
-    }
-
+    .r-btn:active { opacity: 0.8; }
     .r-btn.close {
       padding: 8px;
       display: inline-flex;
@@ -752,30 +852,46 @@
       justify-content: center;
     }
 
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--timer-bg);
+      color: var(--timer-text);
+      padding: 9px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 550;
+      z-index: 80;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.22s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
     @media (max-width: 480px) {
-      .day-pill {
-        padding: 7px 2px;
-      }
-      .day-pill .d-tag {
-        font-size: 9px;
-      }
-      .rest-clock {
-        font-size: 21px;
-      }
-      .r-btn {
-        padding: 7px 8px;
-      }
+      .day-pill { padding: 7px 2px; }
+      .day-pill .d-tag { font-size: 9px; }
+      .timer-clock { font-size: 21px; }
+      .r-btn { padding: 7px 8px; }
+      .edit-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="toast" id="toast"></div>
+
   <div class="container">
     <header class="topbar">
       <div class="brand">
         <h1>План тренировок</h1>
-        <p>Турник и гантель 3–5 кг · 20–25 мин/день</p>
+        <p>Турник и гантель 5 кг · 20–25 мин/день</p>
       </div>
       <div class="topbar-actions">
+        <button class="icon-btn" id="wakelock-toggle" aria-label="Не выключать экран" title="Не выключать экран"></button>
         <button class="icon-btn" id="sound-toggle" aria-label="Звук таймера" title="Звук таймера"></button>
         <button class="icon-btn" id="theme-toggle" aria-label="Сменить тему" title="Сменить тему"></button>
       </div>
@@ -784,6 +900,7 @@
     <div class="segmented" role="tablist">
       <button class="seg-btn active" id="view-day-btn" role="tab">По дням</button>
       <button class="seg-btn" id="view-week-btn" role="tab">Вся неделя</button>
+      <button class="seg-btn" id="view-history-btn" role="tab">История</button>
     </div>
 
     <div id="day-strip" class="day-strip"></div>
@@ -798,27 +915,27 @@
         </summary>
         <ol class="prog-list">
           <li><strong>Запас 1–2 повторения.</strong> Заканчивай рабочий подход, когда чувствуешь, что смог бы сделать ещё максимум 1–2 чистых повторения без нарушения техники.</li>
-          <li><strong>Усложнение при лёгкости.</strong> Когда уверенно закрываешь верхнюю границу во всех подходах (например, 4×10 подтягиваний), замедляй опускание до 3 секунд, добавляй паузу в нижней точке или надевай плотный рюкзак (+3–5 кг).</li>
+          <li><strong>Сначала объём, потом вес.</strong> Первая цель — спокойно закрывать все подходы без дискомфорта в суставах. Когда уверенно доходишь до верха диапазона во всех подходах, замедляй опускание до 3 секунд или добавляй рюкзак (+3–5 кг).</li>
           <li><strong>Сон и питание.</strong> Спи 8–9 часов и не пропускай полноценные приёмы пищи с белковой основой (яйца, мясо, рыба, творог) и сложными углеводами (крупы, макароны, картофель).</li>
         </ol>
       </details>
     </div>
   </div>
 
-  <!-- Sticky Rest Timer -->
-  <div class="rest-bar" id="rest-bar" aria-live="polite">
-    <div class="rest-inner">
-      <div class="rest-progress" id="rest-progress" style="width: 100%;"></div>
-      <div class="rest-row">
-        <div class="rest-info">
-          <div class="rest-label" id="rest-label">Отдых</div>
-          <div class="rest-clock tabular" id="rest-clock">01:30</div>
+  <!-- Sticky Bottom Timer -->
+  <div class="timer-bar" id="timer-bar" aria-live="polite">
+    <div class="timer-inner" id="timer-inner">
+      <div class="timer-progress" id="timer-progress" style="width: 100%;"></div>
+      <div class="timer-row">
+        <div class="timer-info">
+          <div class="timer-label" id="timer-label">Отдых</div>
+          <div class="timer-clock tabular" id="timer-clock">01:30</div>
         </div>
-        <div class="rest-btns">
-          <button class="r-btn tabular" id="rest-minus">−15 с</button>
-          <button class="r-btn tabular" id="rest-plus">+15 с</button>
-          <button class="r-btn" id="rest-pause">Пауза</button>
-          <button class="r-btn close" id="rest-close" aria-label="Закрыть таймер">
+        <div class="timer-btns">
+          <button class="r-btn tabular" id="timer-minus">−15 с</button>
+          <button class="r-btn tabular" id="timer-plus">+15 с</button>
+          <button class="r-btn" id="timer-pause">Пауза</button>
+          <button class="r-btn close" id="timer-close" aria-label="Закрыть таймер">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
@@ -826,192 +943,258 @@
     </div>
   </div>
 
+  <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" />
+
   <script>
-    const PULL_EXERCISES = [
-      {
-        id: 'pull_wide',
-        name: 'Подтягивания прямым хватом',
-        sets: 4,
-        reps: '6–10 повт.',
-        rest: 90,
-        tip: 'Прямой хват чуть шире плеч, сведи лопатки и тяни грудь к перекладине без рывков ногами. Плавно опускайся 2–3 сек до полного выпрямления рук. Если в последних подходах не дотягиваешь до 6 раз, добивай оставшиеся медленным опусканием за 4 сек.'
-      },
-      {
-        id: 'pull_chin',
-        name: 'Подтягивания обратным хватом',
-        sets: 3,
-        reps: '6–10 повт.',
-        rest: 90,
-        tip: 'Ладони к себе на ширине плеч, направляй локти строго вниз перед корпусом. В верхней точке задержись на секунду, чтобы максимально включить бицепс и широчайшие мышцы.'
-      },
-      {
-        id: 'pull_rear_delt',
-        name: 'Махи гантелью в наклоне одной рукой',
-        sets: 3,
-        reps: '15–20 на руку',
-        rest: 45,
-        tip: 'Сядь на край стула или кровати, наклони корпус почти параллельно полу и обопрись свободной рукой о колено. Поднимай гантель 3–5 кг через сторону чуть согнутой рукой до уровня плеча без раскачки. Работа по одной руке без пауз между сторонами.'
-      }
-    ];
+    // =========================================================
+    // 1. DEFAULT PROGRAM DATA
+    // =========================================================
+    function createDefaultSchedule() {
+      const pullEx = () => ([
+        {
+          id: 'pull_wide',
+          name: 'Подтягивания прямым хватом',
+          sets: 4,
+          reps: '6–10 повт.',
+          rest: 90,
+          workTimer: 0,
+          tip: 'Прямой хват чуть шире плеч, сведи лопатки и тяни грудь к перекладине без рывков ногами. Плавно опускайся 2–3 сек. Если в 3–4 подходах получается меньше 6 — спокойно делай чистые повторения до лёгкого запаса и отдыхай полные 90–120 сек.'
+        },
+        {
+          id: 'pull_hammer',
+          name: 'Подъём гантели «молот» одной рукой',
+          sets: 3,
+          reps: '10–15 на руку',
+          rest: 60,
+          workTimer: 0,
+          tip: 'Нейтральный хват (ладонь смотрит к корпусу, большой палец вверх) — максимально комфортен для локтей без скручивания. Прижми локоть к боку, плавно подними гантель 5 кг к плечу без раскачки спиной и опусти за 2 секунды.'
+        },
+        {
+          id: 'pull_rear_delt',
+          name: 'Махи гантелью в наклоне одной рукой',
+          sets: 3,
+          reps: '10–15 на руку',
+          rest: 45,
+          workTimer: 0,
+          tip: 'Сядь на край стула или кровати, наклони корпус почти параллельно полу, обопрись свободной рукой о колено. С гантелью 5 кг держи локоть слегка согнутым и отводи руку в сторону до уровня плеча без рывка.'
+        }
+      ]);
 
-    const PUSH_EXERCISES = [
-      {
-        id: 'push_decline',
-        name: 'Отжимания с ногами на возвышенности',
-        sets: 4,
-        reps: '10–15 повт.',
-        rest: 75,
-        tip: 'Поставь носки на край кровати или прочного стула, кисти чуть шире плеч, корпус держи в одну ровную линию. Опускайся грудью почти до пола под контролем, затем мощно выжимайся вверх. Когда 4×15 станут лёгкими, замедляй опускание до 3 сек.'
-      },
-      {
-        id: 'push_pike',
-        name: 'Отжимания уголком',
-        sets: 3,
-        reps: '8–12 повт.',
-        rest: 75,
-        tip: 'Встань в упор лёжа и подшагни стопами ближе к ладоням, подняв таз высоко вверх (перевёрнутая буква V). Опускай макушку вперёд перед линией ладоней и выжимайся обратно вверх.'
-      },
-      {
-        id: 'push_lateral',
-        name: 'Махи гантелью в сторону одной рукой',
-        sets: 3,
-        reps: '15–20 на руку',
-        rest: 45,
-        tip: 'Встань прямо, слегка наклони корпус в рабочую сторону или придерживайся свободной рукой за дверной косяк. Поднимай гантель 3–5 кг через сторону до параллели с полом, ведя движение локтем, и медленно опускай обратно.'
-      }
-    ];
+      const pushEx = () => ([
+        {
+          id: 'push_decline',
+          name: 'Отжимания с ногами на возвышенности',
+          sets: 4,
+          reps: '10–15 повт.',
+          rest: 75,
+          workTimer: 0,
+          tip: 'Поставь носки на край кровати или прочного стула, кисти чуть шире плеч, корпус держи в одну ровную линию. Опускайся грудью почти до пола под контролем, затем мощно выжимайся вверх.'
+        },
+        {
+          id: 'push_pike',
+          name: 'Отжимания уголком',
+          sets: 3,
+          reps: '8–12 повт.',
+          rest: 75,
+          workTimer: 0,
+          tip: 'Встань в упор лёжа и подшагни стопами ближе к ладоням, подняв таз высоко вверх (перевёрнутая буква V). Опускай макушку вперёд перед линией ладоней и выжимайся обратно вверх.'
+        },
+        {
+          id: 'push_lateral',
+          name: 'Махи гантелью в сторону одной рукой',
+          sets: 3,
+          reps: '12–18 на руку',
+          rest: 45,
+          workTimer: 0,
+          tip: 'Встань прямо, слегка наклони корпус в рабочую сторону или придерживайся свободной рукой за дверной косяк. Поднимай гантель 5 кг через сторону до параллели с полом, ведя движение локтем.'
+        }
+      ]);
 
-    const LEGS_EXERCISES = [
-      {
-        id: 'legs_bulgarian',
-        name: 'Болгарские выпады с гантелью',
-        sets: 4,
-        reps: '10–14 на ногу',
-        rest: 60,
-        tip: 'Положи подъём задней стопы на диван или стул, держи гантель у груди двумя руками или в руке, противоположной опорной ноге. Опускайся до параллели бедра с полом, колено по линии носка. Для усложнения — пауза 1–2 сек внизу или рюкзак с книгами.'
-      },
-      {
-        id: 'legs_bridge',
-        name: 'Ягодичный мостик на одной ноге',
-        sets: 3,
-        reps: '12–16 на ногу',
-        rest: 45,
-        tip: 'Ляг на спину, одну ногу согни с опорой на пятку, вторую вытяни вверх, гантель положи на таз и придерживай рукой. Толкай таз вверх до прямой линии от плеч до колена, напрягая заднюю поверхность бедра и ягодицу, плавно опускайся.'
-      },
-      {
-        id: 'legs_hanging',
-        name: 'Подъём ног в висе на турнике',
-        sets: 3,
-        reps: '10–15 повт.',
-        rest: 60,
-        tip: 'Повисни на турнике, напряги плечи и подкрути таз вперёд, чтобы не раскачиваться. Поднимай прямые или слегка согнутые ноги выше параллели с полом на выдохе и медленно опускай вниз.'
-      }
-    ];
+      const legsEx = () => ([
+        {
+          id: 'legs_bulgarian',
+          name: 'Болгарские выпады с гантелью',
+          sets: 4,
+          reps: '10–14 на ногу',
+          rest: 60,
+          workTimer: 0,
+          tip: 'Положи подъём задней стопы на диван или стул, держи гантель у груди или в руке, противоположной опорной ноге. Опускайся до параллели бедра с полом, колено по линии носка.'
+        },
+        {
+          id: 'legs_bridge',
+          name: 'Ягодичный мостик на одной ноге',
+          sets: 3,
+          reps: '12–16 на ногу',
+          rest: 45,
+          workTimer: 0,
+          tip: 'Ляг на спину, одну ногу согни с опорой на пятку, вторую вытяни вверх, гантель положи на таз и придерживай рукой. Толкай таз вверх до прямой линии от плеч до колена.'
+        },
+        {
+          id: 'legs_hanging',
+          name: 'Подъём ног в висе на турнике',
+          sets: 3,
+          reps: '10–15 повт.',
+          rest: 60,
+          workTimer: 0,
+          tip: 'Повисни на турнике, напряги плечи и подкрути таз вперёд, чтобы не раскачиваться. Поднимай прямые или слегка согнутые ноги выше параллели с полом на выдохе и медленно опускай.'
+        }
+      ]);
 
-    const RECOVERY_EXERCISES = [
-      {
-        id: 'rec_mobility',
-        name: 'Суставная разминка всего тела',
-        sets: 1,
-        reps: '5 мин',
-        rest: 30,
-        tip: 'Плавные круговые движения шеей, плечами, локтями, грудным отделом, тазом, коленями и голеностопом в спокойном темпе без боли.'
-      },
-      {
-        id: 'rec_hang',
-        name: 'Декомпрессионный вис на турнике',
-        sets: 3,
-        reps: '20–30 сек',
-        rest: 45,
-        tip: 'Расслабленный пассивный вис на перекладине для разгрузки позвоночника, растяжки плеч и широчайших мышц после тренировочной недели.'
-      },
-      {
-        id: 'rec_stretch',
-        name: 'Спокойная растяжка всего тела',
-        sets: 1,
-        reps: '8–10 мин',
-        rest: 0,
-        tip: 'Растяжка грудных мышц, спины, квадрицепсов, задней поверхности бёдер и ягодиц по 30–45 сек в каждом положении с ровным глубоким дыханием.'
-      }
-    ];
+      const recEx = () => ([
+        {
+          id: 'rec_mobility',
+          name: 'Суставная разминка всего тела',
+          sets: 1,
+          reps: '5 мин',
+          rest: 30,
+          workTimer: 300,
+          tip: 'Плавные круговые движения шеей, плечами, локтями, грудным отделом, тазом, коленями и голеностопом в спокойном темпе без боли.'
+        },
+        {
+          id: 'rec_hang',
+          name: 'Декомпрессионный вис на турнике',
+          sets: 3,
+          reps: '20–30 сек',
+          rest: 45,
+          workTimer: 30,
+          tip: 'Расслабленный пассивный вис на перекладине для разгрузки позвоночника, растяжки плеч и широчайших мышц. Используй кнопку «Подход 30 с» прямо на карточке.'
+        },
+        {
+          id: 'rec_stretch',
+          name: 'Спокойная растяжка всего тела',
+          sets: 1,
+          reps: '8–10 мин',
+          rest: 0,
+          workTimer: 480,
+          tip: 'Растяжка грудных мышц, спины, квадрицепсов, задней поверхности бёдер и ягодиц по 30–45 сек в каждом положении с ровным глубоким дыханием.'
+        }
+      ]);
 
-    const SCHEDULE = [
-      {
-        id: 'mon', short: 'Пн', full: 'Понедельник', tag: 'Тяга',
-        title: 'Тяга: спина и руки', duration: '22–25 мин',
-        warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
-        cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
-        exercises: PULL_EXERCISES
-      },
-      {
-        id: 'tue', short: 'Вт', full: 'Вторник', tag: 'Жим',
-        title: 'Жим: грудь и плечи', duration: '20–25 мин',
-        warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
-        cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
-        exercises: PUSH_EXERCISES
-      },
-      {
-        id: 'wed', short: 'Ср', full: 'Среда', tag: 'Ноги',
-        title: 'Ноги и пресс', duration: '20–25 мин',
-        warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
-        cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
-        exercises: LEGS_EXERCISES
-      },
-      {
-        id: 'thu', short: 'Чт', full: 'Четверг', tag: 'Тяга',
-        title: 'Тяга: спина и руки', duration: '22–25 мин',
-        warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
-        cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
-        exercises: PULL_EXERCISES
-      },
-      {
-        id: 'fri', short: 'Пт', full: 'Пятница', tag: 'Жим',
-        title: 'Жим: грудь и плечи', duration: '20–25 мин',
-        warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
-        cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
-        exercises: PUSH_EXERCISES
-      },
-      {
-        id: 'sat', short: 'Сб', full: 'Суббота', tag: 'Ноги',
-        title: 'Ноги и пресс', duration: '20–25 мин',
-        warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
-        cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
-        exercises: LEGS_EXERCISES
-      },
-      {
-        id: 'sun', short: 'Вс', full: 'Воскресенье', tag: 'Отдых',
-        title: 'Активное восстановление', duration: '15–20 мин',
-        warmup: null,
-        cooldown: null,
-        exercises: RECOVERY_EXERCISES
-      }
-    ];
+      return [
+        {
+          id: 'mon', short: 'Пн', full: 'Понедельник', tag: 'Тяга',
+          title: 'Тяга: спина и руки', duration: '22–25 мин',
+          warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
+          cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
+          exercises: pullEx()
+        },
+        {
+          id: 'tue', short: 'Вт', full: 'Вторник', tag: 'Жим',
+          title: 'Жим: грудь и плечи', duration: '20–25 мин',
+          warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
+          cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
+          exercises: pushEx()
+        },
+        {
+          id: 'wed', short: 'Ср', full: 'Среда', tag: 'Ноги',
+          title: 'Ноги и пресс', duration: '20–25 мин',
+          warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
+          cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
+          exercises: legsEx()
+        },
+        {
+          id: 'thu', short: 'Чт', full: 'Четверг', tag: 'Тяга',
+          title: 'Тяга: спина и руки', duration: '22–25 мин',
+          warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
+          cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
+          exercises: pullEx()
+        },
+        {
+          id: 'fri', short: 'Пт', full: 'Пятница', tag: 'Жим',
+          title: 'Жим: грудь и плечи', duration: '20–25 мин',
+          warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
+          cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
+          exercises: pushEx()
+        },
+        {
+          id: 'sat', short: 'Сб', full: 'Суббота', tag: 'Ноги',
+          title: 'Ноги и пресс', duration: '20–25 мин',
+          warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
+          cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
+          exercises: legsEx()
+        },
+        {
+          id: 'sun', short: 'Вс', full: 'Воскресенье', tag: 'Отдых',
+          title: 'Активное восстановление', duration: '15–20 мин',
+          warmup: null,
+          cooldown: null,
+          exercises: recEx()
+        }
+      ];
+    }
 
-    const STORAGE_KEY = 'workout_tracker_state_v2';
+    // =========================================================
+    // 2. STATE MANAGEMENT & MIGRATION
+    // =========================================================
+    const STORAGE_KEY = 'workout_tracker_state_v4';
+    const OLD_KEYS = ['workout_tracker_state_v3', 'workout_tracker_state_v2'];
 
     function getTodayIndex() {
       const d = new Date().getDay();
       return d === 0 ? 6 : d - 1;
     }
 
+    function getLocalDateStr(dateObj) {
+      const d = dateObj || new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatTimeHHMM(ts) {
+      const d = new Date(ts);
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return {
+      const defaults = {
         checked: {},
+        history: [],
+        schedule: createDefaultSchedule(),
         theme: 'light',
         sound: true,
+        wakeLockPref: true,
         view: 'day',
         selectedDay: getTodayIndex()
       };
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, defaults, parsed, {
+            schedule: Array.isArray(parsed.schedule) && parsed.schedule.length === 7 ? parsed.schedule : defaults.schedule,
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          });
+        }
+        // Migrate seamlessly from earlier versions (v3 or v2)
+        for (let i = 0; i < OLD_KEYS.length; i++) {
+          const oldRaw = localStorage.getItem(OLD_KEYS[i]);
+          if (oldRaw) {
+            const old = JSON.parse(oldRaw);
+            return Object.assign({}, defaults, {
+              checked: old.checked || {},
+              history: Array.isArray(old.history) ? old.history : [],
+              theme: old.theme || 'light',
+              sound: typeof old.sound === 'boolean' ? old.sound : true,
+              wakeLockPref: typeof old.wakeLockPref === 'boolean' ? old.wakeLockPref : true,
+              selectedDay: typeof old.selectedDay === 'number' ? old.selectedDay : getTodayIndex()
+            });
+          }
+        }
+      } catch (e) {}
+      return defaults;
     }
 
     let state = loadState();
-    if (typeof state.selectedDay !== 'number' || state.selectedDay < 0 || state.selectedDay > 6) {
-      state.selectedDay = getTodayIndex();
-    }
+    let editMode = false;
+
+    // Calendar UI view state
+    const _nowInit = new Date();
+    let calYear = _nowInit.getFullYear();
+    let calMonth = _nowInit.getMonth(); // 0..11
+    let calSelectedDate = getLocalDateStr(_nowInit);
 
     function saveState() {
       try {
@@ -1019,18 +1202,31 @@
       } catch (e) {}
     }
 
-    // Icons SVG
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // =========================================================
+    // 3. ICONS, THEME, SOUND, WAKE LOCK
+    // =========================================================
     const ICONS = {
-      sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
-      moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
-      volOn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
-      volOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>',
-      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+      sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+      moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+      volOn: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      volOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>',
+      screenOn: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9.5 9.5 12 7l2.5 2.5"/><path d="M12 7v6"/></svg>',
+      screenOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
       clock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      play: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+      edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
       chev: '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
     };
 
-    // Theme & Sound setup
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
       document.getElementById('theme-toggle').innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
@@ -1044,9 +1240,48 @@
       btn.classList.toggle('muted', !state.sound);
     }
 
-    // Web Audio Double Beep
+    // Wake Lock API
+    let wakeLockSentinel = null;
+    async function syncWakeLock() {
+      const btn = document.getElementById('wakelock-toggle');
+      const supported = 'wakeLock' in navigator;
+      btn.innerHTML = state.wakeLockPref ? ICONS.screenOn : ICONS.screenOff;
+      btn.classList.toggle('active-lock', state.wakeLockPref && Boolean(wakeLockSentinel));
+      btn.classList.toggle('muted', !state.wakeLockPref);
+      btn.title = state.wakeLockPref
+        ? (wakeLockSentinel ? 'Экран не гаснет (активно)' : 'Не выключать экран (вкл.)')
+        : 'Автовыключение экрана (обычное)';
+
+      if (!supported) return;
+
+      if (state.wakeLockPref && document.visibilityState === 'visible') {
+        if (!wakeLockSentinel) {
+          try {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => {
+              wakeLockSentinel = null;
+              const b = document.getElementById('wakelock-toggle');
+              if (b) b.classList.remove('active-lock');
+            });
+            btn.classList.add('active-lock');
+          } catch (e) {}
+        }
+      } else if (!state.wakeLockPref && wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+        btn.classList.remove('active-lock');
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.wakeLockPref) {
+        syncWakeLock();
+      }
+    });
+
+    // Web Audio Double Beep + Vibration
     let audioCtx = null;
-    function playRestDoneSound() {
+    function playSignal(freq) {
       if (navigator.vibrate) {
         try { navigator.vibrate([180, 90, 180]); } catch (e) {}
       }
@@ -1056,11 +1291,12 @@
         if (!audioCtx) audioCtx = new AudioContext();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
+        const f = freq || 880;
         [0, 0.22].forEach((offset) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(880, now + offset);
+          osc.frequency.setValueAtTime(f, now + offset);
           gain.gain.setValueAtTime(0.001, now + offset);
           gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
@@ -1079,7 +1315,9 @@
       return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
     }
 
-    // Workout Stopwatch (timestamp-accurate)
+    // =========================================================
+    // 4. WORKOUT STOPWATCH & DUAL-MODE TIMER
+    // =========================================================
     let swRunning = false;
     let swAccumulatedMs = 0;
     let swStartedAt = null;
@@ -1106,6 +1344,7 @@
         swRunning = true;
         swStartedAt = Date.now();
         swInterval = setInterval(updateStopwatchDisplay, 250);
+        if (state.wakeLockPref) syncWakeLock();
       }
       render();
     }
@@ -1120,107 +1359,110 @@
       render();
     }
 
-    // Rest Timer (timestamp-accurate)
-    let restVisible = false;
-    let restRunning = false;
-    let restTotalSec = 60;
-    let restRemainingMs = 60000;
-    let restEndAt = null;
-    let restLabel = 'Отдых';
-    let restInterval = null;
+    // Dual-mode Countdown Timer (rest | work)
+    let timerVisible = false;
+    let timerRunning = false;
+    let timerMode = 'rest';
+    let timerTotalSec = 60;
+    let timerRemainingMs = 60000;
+    let timerEndAt = null;
+    let timerLabel = 'Отдых';
+    let timerInterval = null;
 
-    function startRestTimer(seconds, label) {
+    function startCountdown(seconds, label, mode) {
       if (!seconds || seconds <= 0) return;
-      restVisible = true;
-      restTotalSec = seconds;
-      restRemainingMs = seconds * 1000;
-      restEndAt = Date.now() + restRemainingMs;
-      restRunning = true;
-      restLabel = label || 'Отдых';
-      clearInterval(restInterval);
-      restInterval = setInterval(tickRestTimer, 200);
-      updateRestUI();
+      timerVisible = true;
+      timerMode = mode || 'rest';
+      timerTotalSec = seconds;
+      timerRemainingMs = seconds * 1000;
+      timerEndAt = Date.now() + timerRemainingMs;
+      timerRunning = true;
+      timerLabel = label || (timerMode === 'work' ? 'Подход' : 'Отдых');
+      clearInterval(timerInterval);
+      timerInterval = setInterval(tickCountdown, 150);
+      if (state.wakeLockPref) syncWakeLock();
+      updateTimerUI();
     }
 
-    function tickRestTimer() {
-      if (!restRunning) return;
-      const left = restEndAt - Date.now();
+    function tickCountdown() {
+      if (!timerRunning) return;
+      const left = timerEndAt - Date.now();
       if (left <= 0) {
-        restRemainingMs = 0;
-        restRunning = false;
-        clearInterval(restInterval);
-        restInterval = null;
-        playRestDoneSound();
-        updateRestUI();
+        timerRemainingMs = 0;
+        timerRunning = false;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        playSignal(timerMode === 'work' ? 1046 : 880);
+        updateTimerUI();
         return;
       }
-      restRemainingMs = left;
-      updateRestUI();
+      timerRemainingMs = left;
+      updateTimerUI();
     }
 
-    function adjustRestTimer(deltaSec) {
-      if (!restVisible) return;
-      const currentMs = restRunning ? Math.max(0, restEndAt - Date.now()) : restRemainingMs;
+    function adjustCountdown(deltaSec) {
+      if (!timerVisible) return;
+      const currentMs = timerRunning ? Math.max(0, timerEndAt - Date.now()) : timerRemainingMs;
       const nextMs = Math.max(5000, currentMs + deltaSec * 1000);
-      restRemainingMs = nextMs;
-      if (nextMs / 1000 > restTotalSec) restTotalSec = Math.ceil(nextMs / 1000);
-      if (restRunning) {
-        restEndAt = Date.now() + nextMs;
-      }
-      updateRestUI();
+      timerRemainingMs = nextMs;
+      if (nextMs / 1000 > timerTotalSec) timerTotalSec = Math.ceil(nextMs / 1000);
+      if (timerRunning) timerEndAt = Date.now() + nextMs;
+      updateTimerUI();
     }
 
-    function toggleRestPause() {
-      if (!restVisible) return;
-      if (restRemainingMs <= 0) {
-        startRestTimer(restTotalSec, restLabel);
+    function toggleCountdownPause() {
+      if (!timerVisible) return;
+      if (timerRemainingMs <= 0) {
+        startCountdown(timerTotalSec, timerLabel, timerMode);
         return;
       }
-      if (restRunning) {
-        restRemainingMs = Math.max(0, restEndAt - Date.now());
-        restRunning = false;
-        clearInterval(restInterval);
-        restInterval = null;
+      if (timerRunning) {
+        timerRemainingMs = Math.max(0, timerEndAt - Date.now());
+        timerRunning = false;
+        clearInterval(timerInterval);
+        timerInterval = null;
       } else {
-        restRunning = true;
-        restEndAt = Date.now() + restRemainingMs;
-        restInterval = setInterval(tickRestTimer, 200);
+        timerRunning = true;
+        timerEndAt = Date.now() + timerRemainingMs;
+        timerInterval = setInterval(tickCountdown, 150);
       }
-      updateRestUI();
+      updateTimerUI();
     }
 
-    function closeRestTimer() {
-      restVisible = false;
-      restRunning = false;
-      clearInterval(restInterval);
-      restInterval = null;
-      updateRestUI();
+    function closeCountdown() {
+      timerVisible = false;
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      updateTimerUI();
     }
 
-    function updateRestUI() {
-      const bar = document.getElementById('rest-bar');
-      const clock = document.getElementById('rest-clock');
-      const label = document.getElementById('rest-label');
-      const prog = document.getElementById('rest-progress');
-      const pauseBtn = document.getElementById('rest-pause');
+    function updateTimerUI() {
+      const bar = document.getElementById('timer-bar');
+      const inner = document.getElementById('timer-inner');
+      const clock = document.getElementById('timer-clock');
+      const label = document.getElementById('timer-label');
+      const prog = document.getElementById('timer-progress');
+      const pauseBtn = document.getElementById('timer-pause');
 
-      bar.classList.toggle('visible', restVisible);
-      if (!restVisible) return;
+      bar.classList.toggle('visible', timerVisible);
+      if (!timerVisible) return;
 
-      const secLeft = Math.ceil(restRemainingMs / 1000);
+      inner.classList.toggle('mode-work', timerMode === 'work');
+      const secLeft = Math.ceil(timerRemainingMs / 1000);
       clock.textContent = secLeft === 0 ? 'Готово' : formatMMSS(secLeft);
-      label.textContent = 'Отдых · ' + restLabel;
-      const pct = restTotalSec > 0 ? Math.max(0, Math.min(100, (restRemainingMs / (restTotalSec * 1000)) * 100)) : 0;
+      const prefix = timerMode === 'work' ? 'Таймер подхода' : 'Отдых';
+      label.textContent = prefix + ' · ' + timerLabel;
+      const pct = timerTotalSec > 0 ? Math.max(0, Math.min(100, (timerRemainingMs / (timerTotalSec * 1000)) * 100)) : 0;
       prog.style.width = pct + '%';
 
-      if (secLeft === 0) {
-        pauseBtn.textContent = 'Повтор';
-      } else {
-        pauseBtn.textContent = restRunning ? 'Пауза' : 'Старт';
-      }
+      if (secLeft === 0) pauseBtn.textContent = 'Повтор';
+      else pauseBtn.textContent = timerRunning ? 'Пауза' : 'Старт';
     }
 
-    // Progress helpers
+    // =========================================================
+    // 5. PROGRESS & HISTORY LOGIC (NO RESET ON SAVE!)
+    // =========================================================
     function getDayTaskKeys(day) {
       const keys = [];
       if (day.warmup) keys.push(`${day.id}:warmup`);
@@ -1239,12 +1481,84 @@
       return { done, total: keys.length, pct: keys.length ? Math.round((done / keys.length) * 100) : 0 };
     }
 
+    function findTodayEntryForDay(dayId) {
+      const todayStr = getLocalDateStr(new Date());
+      return state.history.find((h) => h.date === todayStr && h.dayId === dayId) || null;
+    }
+
+    function computeStreak() {
+      const uniqueDates = new Set(state.history.map((h) => h.date));
+      if (uniqueDates.size === 0) return 0;
+      let streak = 0;
+      const cur = new Date();
+      if (!uniqueDates.has(getLocalDateStr(cur))) {
+        cur.setDate(cur.getDate() - 1);
+      }
+      while (uniqueDates.has(getLocalDateStr(cur))) {
+        streak++;
+        cur.setDate(cur.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function saveDayToHistory(day) {
+      const st = getDayStats(day);
+      if (st.done === 0) {
+        showToast('Сначала отметь хотя бы один подход');
+        return;
+      }
+
+      const todayStr = getLocalDateStr(new Date());
+      const exSummary = day.exercises.map((ex) => {
+        let doneSets = 0;
+        for (let i = 1; i <= ex.sets; i++) {
+          if (state.checked[`${day.id}:${ex.id}:${i}`]) doneSets++;
+        }
+        return { id: ex.id, name: ex.name, doneSets, totalSets: ex.sets, reps: ex.reps };
+      }).filter((e) => e.doneSets > 0);
+
+      const existingIdx = state.history.findIndex((h) => h.date === todayStr && h.dayId === day.id);
+      const swSec = getStopwatchSeconds();
+
+      if (existingIdx !== -1) {
+        const prev = state.history[existingIdx];
+        state.history[existingIdx] = Object.assign({}, prev, {
+          timestamp: Date.now(),
+          dayTitle: `${day.full} — ${day.title}`,
+          durationSec: swSec > 0 ? swSec : (prev.durationSec || 0),
+          completedSets: st.done,
+          totalSets: st.total,
+          exercises: exSummary
+        });
+        saveState();
+        render();
+        showToast('Запись в истории обновлена');
+      } else {
+        const entry = {
+          id: 'h_' + Date.now(),
+          date: todayStr,
+          timestamp: Date.now(),
+          dayId: day.id,
+          dayTitle: `${day.full} — ${day.title}`,
+          durationSec: swSec,
+          completedSets: st.done,
+          totalSets: st.total,
+          exercises: exSummary
+        };
+        state.history.unshift(entry);
+        saveState();
+        render();
+        showToast('Тренировка сохранена в историю');
+      }
+      // NOTE: Checkmarks and weekly progress stay intact!
+    }
+
     function toggleKey(key, restSec, exName) {
       const next = !state.checked[key];
       if (next) {
         state.checked[key] = true;
         if (restSec && restSec > 0) {
-          startRestTimer(restSec, exName);
+          startCountdown(restSec, exName, 'rest');
         }
       } else {
         delete state.checked[key];
@@ -1254,20 +1568,95 @@
     }
 
     function resetDay(day) {
-      const keys = getDayTaskKeys(day);
-      keys.forEach((k) => delete state.checked[k]);
+      getDayTaskKeys(day).forEach((k) => delete state.checked[k]);
       saveState();
       render();
+      showToast('Отметки дня сброшены');
     }
 
     function resetWeek() {
-      if (!confirm('Сбросить отметки за всю неделю?')) return;
+      if (!confirm('Сбросить текущие отметки за всю неделю? (История сохранится)')) return;
       state.checked = {};
       saveState();
       render();
+      showToast('Неделя сброшена');
     }
 
-    // Render functions
+    // =========================================================
+    // 6. BACKUP EXPORT / IMPORT
+    // =========================================================
+    function exportBackup() {
+      const payload = {
+        version: 4,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `workout-backup-${getLocalDateStr(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Резервная копия скачана');
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const imported = parsed.data || parsed;
+          if (!imported || !Array.isArray(imported.schedule) || imported.schedule.length !== 7) {
+            throw new Error('Неверный формат файла');
+          }
+          if (!confirm('Заменить текущие данные и историю данными из резервной копии?')) return;
+          state = Object.assign(state, imported);
+          saveState();
+          applyTheme();
+          applySoundIcon();
+          syncWakeLock();
+          render();
+          showToast('Данные восстановлены из копии');
+        } catch (err) {
+          alert('Не удалось загрузить файл резервной копии. Проверь, что это файл .json из этого приложения.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================
+    // 7. RENDERERS
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const MONTHS_NOM = [
+      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+    ];
+    const MONTHS_GEN = [
+      'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+      'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+    ];
+
+    function formatRuDate(iso) {
+      if (!iso) return '';
+      const parts = iso.split('-');
+      const y = Number(parts[0]);
+      const m = Number(parts[1]) - 1;
+      const d = Number(parts[2]);
+      return `${d} ${MONTHS_GEN[m] || ''} ${y}`;
+    }
+
     function renderDayStrip() {
       const strip = document.getElementById('day-strip');
       if (state.view !== 'day') {
@@ -1275,7 +1664,7 @@
         return;
       }
       strip.style.display = 'grid';
-      strip.innerHTML = SCHEDULE.map((day, idx) => {
+      strip.innerHTML = state.schedule.map((day, idx) => {
         const st = getDayStats(day);
         const cls = ['day-pill'];
         if (idx === state.selectedDay) cls.push('active');
@@ -1283,8 +1672,8 @@
         else if (st.done > 0) cls.push('partial');
         return `
           <button class="${cls.join(' ')}" data-day="${idx}">
-            <span class="d-short">${day.short}</span>
-            <span class="d-tag">${day.tag}</span>
+            <span class="d-short">${escapeHtml(day.short)}</span>
+            <span class="d-tag">${escapeHtml(day.tag)}</span>
             <span class="d-dot"></span>
           </button>
         `;
@@ -1293,24 +1682,192 @@
       strip.querySelectorAll('.day-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.selectedDay = Number(btn.dataset.day);
+          editMode = false;
           saveState();
           render();
         });
       });
     }
 
+    function renderEditDayView(day) {
+      const container = document.getElementById('app-content');
+
+      let html = `
+        <div class="edit-banner">
+          <span><strong>Режим редактирования:</strong> ${escapeHtml(day.full)}</span>
+          <button class="btn btn-sm btn-primary" id="done-edit-btn">Готово</button>
+        </div>
+
+        <section class="card">
+          <div class="edit-grid">
+            <div class="field full">
+              <label>Название дня</label>
+              <input type="text" id="ed-day-title" value="${escapeHtml(day.title)}" />
+            </div>
+            <div class="field">
+              <label>Короткий тег (на кнопке)</label>
+              <input type="text" id="ed-day-tag" value="${escapeHtml(day.tag)}" />
+            </div>
+            <div class="field">
+              <label>Ориентир по времени</label>
+              <input type="text" id="ed-day-dur" value="${escapeHtml(day.duration)}" />
+            </div>
+          </div>
+        </section>
+      `;
+
+      day.exercises.forEach((ex, idx) => {
+        html += `
+          <article class="card" data-edit-ex="${idx}">
+            <div class="edit-card-bar">
+              <strong style="font-size:13.5px;">Упражнение ${idx + 1}</strong>
+              <div style="display:flex; gap:4px;">
+                <button class="btn btn-sm" data-move-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button class="btn btn-sm" data-move-down="${idx}" ${idx === day.exercises.length - 1 ? 'disabled' : ''}>↓</button>
+                <button class="btn btn-sm btn-danger" data-del-ex="${idx}">Удалить</button>
+              </div>
+            </div>
+            <div class="edit-grid">
+              <div class="field full">
+                <label>Название</label>
+                <input type="text" data-ef="name" value="${escapeHtml(ex.name)}" />
+              </div>
+              <div class="field">
+                <label>Подходов</label>
+                <input type="number" min="1" max="12" data-ef="sets" value="${ex.sets}" />
+              </div>
+              <div class="field">
+                <label>Цель (повторения или время)</label>
+                <input type="text" data-ef="reps" value="${escapeHtml(ex.reps)}" />
+              </div>
+              <div class="field">
+                <label>Отдых (сек, 0 = без таймера)</label>
+                <input type="number" min="0" max="600" data-ef="rest" value="${ex.rest}" />
+              </div>
+              <div class="field">
+                <label>Таймер подхода (сек, для виса/планки)</label>
+                <input type="number" min="0" max="1800" data-ef="workTimer" value="${ex.workTimer || 0}" />
+              </div>
+              <div class="field full">
+                <label>Подсказка по технике</label>
+                <textarea data-ef="tip">${escapeHtml(ex.tip)}</textarea>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      html += `
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+          <button class="btn btn-primary" id="add-ex-btn">+ Добавить упражнение</button>
+          <button class="btn btn-danger" id="restore-default-btn">Сбросить программу к исходной</button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      document.getElementById('ed-day-title').addEventListener('input', (e) => { day.title = e.target.value; saveState(); });
+      document.getElementById('ed-day-tag').addEventListener('input', (e) => { day.tag = e.target.value; saveState(); renderDayStrip(); });
+      document.getElementById('ed-day-dur').addEventListener('input', (e) => { day.duration = e.target.value; saveState(); });
+
+      document.getElementById('done-edit-btn').addEventListener('click', () => {
+        editMode = false;
+        saveState();
+        render();
+        showToast('Изменения сохранены');
+      });
+
+      container.querySelectorAll('[data-edit-ex]').forEach((card) => {
+        const idx = Number(card.dataset.editEx);
+        const ex = day.exercises[idx];
+        card.querySelectorAll('[data-ef]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const f = inp.dataset.ef;
+            if (f === 'sets' || f === 'rest' || f === 'workTimer') {
+              ex[f] = Math.max(0, Number(inp.value) || 0);
+              if (f === 'sets' && ex[f] < 1) ex[f] = 1;
+            } else {
+              ex[f] = inp.value;
+            }
+            saveState();
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-move-up]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.moveUp);
+          if (i > 0) {
+            [day.exercises[i - 1], day.exercises[i]] = [day.exercises[i], day.exercises[i - 1]];
+            saveState();
+            render();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-move-down]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.moveDown);
+          if (i < day.exercises.length - 1) {
+            [day.exercises[i + 1], day.exercises[i]] = [day.exercises[i], day.exercises[i + 1]];
+            saveState();
+            render();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-del-ex]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delEx);
+          day.exercises.splice(i, 1);
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById('add-ex-btn').addEventListener('click', () => {
+        day.exercises.push({
+          id: 'ex_' + Date.now(),
+          name: 'Новое упражнение',
+          sets: 3,
+          reps: '10–12 повт.',
+          rest: 60,
+          workTimer: 0,
+          tip: 'Выполняй плавно и под контролем.'
+        });
+        saveState();
+        render();
+      });
+
+      document.getElementById('restore-default-btn').addEventListener('click', () => {
+        if (!confirm('Вернуть исходную программу на все 7 дней? История тренировок сохранится.')) return;
+        state.schedule = createDefaultSchedule();
+        saveState();
+        editMode = false;
+        render();
+        showToast('Программа восстановлена');
+      });
+    }
+
     function renderDayView() {
-      const day = SCHEDULE[state.selectedDay];
+      const day = state.schedule[state.selectedDay];
+      if (editMode) {
+        renderEditDayView(day);
+        return;
+      }
+
       const st = getDayStats(day);
+      const todaySaved = findTodayEntryForDay(day.id);
       const container = document.getElementById('app-content');
 
       let html = `
         <section class="card">
           <div class="day-header">
             <div>
-              <h2 class="day-title">${day.full} — ${day.title}</h2>
-              <p class="day-meta">Ориентир: ${day.duration} · ${day.exercises.length} упражнения</p>
+              <h2 class="day-title">${escapeHtml(day.full)} — ${escapeHtml(day.title)}</h2>
+              <p class="day-meta">Ориентир: ${escapeHtml(day.duration)} · ${day.exercises.length} упр.</p>
             </div>
+            <button class="btn btn-sm" id="enter-edit-btn" title="Редактировать упражнения этого дня">${ICONS.edit} Изменить</button>
           </div>
           <div class="progress-wrap">
             <div class="progress-row">
@@ -1343,7 +1900,7 @@
               <div class="check-box">${ICONS.check}</div>
               <div>
                 <p class="phase-title">Разминка</p>
-                <p class="phase-desc">${day.warmup}</p>
+                <p class="phase-desc">${escapeHtml(day.warmup)}</p>
               </div>
             </div>
           </section>
@@ -1356,29 +1913,34 @@
           const sKey = `${day.id}:${ex.id}:${i}`;
           const isChecked = Boolean(state.checked[sKey]);
           setButtons.push(`
-            <button class="set-btn ${isChecked ? 'checked' : ''}"
-                    data-set-key="${sKey}"
-                    data-rest="${ex.rest}"
-                    data-ex-name="${ex.name}">
+            <button class="set-btn ${isChecked ? 'checked' : ''}" type="button"
+              data-set-key="${sKey}"
+              data-rest="${ex.rest}"
+              data-ex-name="${escapeHtml(ex.name)}">
               <span class="s-num">Подход ${i}</span>
-              <span class="s-reps tabular">${isChecked ? 'Готово' : ex.reps}</span>
+              <span class="s-reps tabular">${isChecked ? 'Готово' : escapeHtml(ex.reps)}</span>
             </button>
           `);
         }
 
-        const restHtml = ex.rest > 0
-          ? `<button class="spec-pill rest-trigger tabular" data-manual-rest="${ex.rest}" data-ex-name="${ex.name}" title="Запустить таймер отдыха">${ICONS.clock} Отдых ${ex.rest} с</button>`
-          : `<span class="spec-pill">Без таймера</span>`;
+        const restBtn = ex.rest > 0
+          ? `<button class="spec-pill clickable tabular" type="button" data-manual-rest="${ex.rest}" data-ex-name="${escapeHtml(ex.name)}">${ICONS.clock} Отдых ${ex.rest} с</button>`
+          : `<span class="spec-pill">Без отдыха</span>`;
+
+        const workTimerBtn = ex.workTimer && ex.workTimer > 0
+          ? `<button class="spec-pill clickable work-pill tabular" type="button" data-work-timer="${ex.workTimer}" data-ex-name="${escapeHtml(ex.name)}">${ICONS.play} Подход ${ex.workTimer >= 60 ? Math.round(ex.workTimer / 60) + ' мин' : ex.workTimer + ' с'}</button>`
+          : `<button class="spec-pill clickable tabular" type="button" data-work-timer="30" data-ex-name="${escapeHtml(ex.name)}" title="Запустить таймер подхода на 30 сек">${ICONS.play} Таймер 30 с</button>`;
 
         html += `
           <article class="card">
             <div class="ex-header">
               <div>
                 <div class="ex-num">Упражнение ${exIdx + 1}</div>
-                <h3 class="ex-name">${ex.name}</h3>
+                <h3 class="ex-name">${escapeHtml(ex.name)}</h3>
                 <div class="ex-specs">
-                  <span class="spec-pill tabular">${ex.sets} × ${ex.reps}</span>
-                  ${restHtml}
+                  <span class="spec-pill tabular">${ex.sets} × ${escapeHtml(ex.reps)}</span>
+                  ${restBtn}
+                  ${workTimerBtn}
                 </div>
               </div>
             </div>
@@ -1388,7 +1950,7 @@
                 <span>Техника и совет</span>
                 ${ICONS.chev}
               </summary>
-              <p class="tip-content">${ex.tip}</p>
+              <p class="tip-content">${escapeHtml(ex.tip)}</p>
             </details>
           </article>
         `;
@@ -1403,14 +1965,28 @@
               <div class="check-box">${ICONS.check}</div>
               <div>
                 <p class="phase-title">Заминка</p>
-                <p class="phase-desc">${day.cooldown}</p>
+                <p class="phase-desc">${escapeHtml(day.cooldown)}</p>
               </div>
             </div>
           </section>
         `;
       }
 
+      const finishTitle = todaySaved ? 'Сохранено в историю' : 'Завершить тренировку';
+      const finishDesc = todaySaved
+        ? `Записано сегодня в ${formatTimeHHMM(todaySaved.timestamp)} · отметки недели сохраняются`
+        : 'Запишет занятие в календарь истории, не сбрасывая недельный счётчик';
+      const finishBtnLabel = todaySaved ? 'Обновить запись' : 'Сохранить в историю';
+
       html += `
+        <section class="card finish-card">
+          <div class="finish-text">
+            <h4>${finishTitle}</h4>
+            <p>${finishDesc}</p>
+          </div>
+          <button class="btn btn-done" id="finish-day-btn">${finishBtnLabel}</button>
+        </section>
+
         <div class="footer-actions">
           <button class="btn btn-ghost" id="reset-day-btn">Сбросить этот день</button>
           <button class="btn btn-ghost" id="reset-week-btn">Сбросить всю неделю</button>
@@ -1419,9 +1995,10 @@
 
       container.innerHTML = html;
 
-      // Bind events
+      document.getElementById('enter-edit-btn').addEventListener('click', () => { editMode = true; render(); });
       document.getElementById('sw-toggle').addEventListener('click', toggleStopwatch);
       document.getElementById('sw-reset').addEventListener('click', resetStopwatch);
+      document.getElementById('finish-day-btn').addEventListener('click', () => saveDayToHistory(day));
       document.getElementById('reset-day-btn').addEventListener('click', () => resetDay(day));
       document.getElementById('reset-week-btn').addEventListener('click', resetWeek);
 
@@ -1437,16 +2014,21 @@
 
       container.querySelectorAll('[data-manual-rest]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          startRestTimer(Number(btn.dataset.manualRest), btn.dataset.exName);
+          startCountdown(Number(btn.dataset.manualRest), btn.dataset.exName, 'rest');
+        });
+      });
+
+      container.querySelectorAll('[data-work-timer]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          startCountdown(Number(btn.dataset.workTimer), btn.dataset.exName, 'work');
         });
       });
     }
 
     function renderWeekView() {
       const container = document.getElementById('app-content');
-      let totalDone = 0;
-      let totalAll = 0;
-      SCHEDULE.forEach((d) => {
+      let totalDone = 0, totalAll = 0;
+      state.schedule.forEach((d) => {
         const s = getDayStats(d);
         totalDone += s.done;
         totalAll += s.total;
@@ -1456,7 +2038,7 @@
       let html = `
         <section class="card">
           <div class="progress-row">
-            <span style="font-weight:600; color:var(--text);">Прогресс за неделю</span>
+            <span style="font-weight:600; color:var(--text);">Прогресс текущей недели</span>
             <span class="tabular">${totalDone} / ${totalAll} (${weekPct}%)</span>
           </div>
           <div class="progress-track">
@@ -1465,7 +2047,7 @@
         </section>
       `;
 
-      SCHEDULE.forEach((day, idx) => {
+      state.schedule.forEach((day, idx) => {
         const st = getDayStats(day);
         const isDone = st.done === st.total && st.total > 0;
         const badgeText = isDone ? 'Выполнено' : `${day.duration} · ${st.done}/${st.total}`;
@@ -1473,8 +2055,8 @@
           const restTxt = ex.rest > 0 ? ` · отд. ${ex.rest}с` : '';
           return `
             <li class="week-ex-item">
-              <span>${ex.name}</span>
-              <span class="tabular">${ex.sets}×${ex.reps}${restTxt}</span>
+              <span>${escapeHtml(ex.name)}</span>
+              <span class="tabular">${ex.sets}×${escapeHtml(ex.reps)}${restTxt}</span>
             </li>
           `;
         }).join('');
@@ -1482,8 +2064,8 @@
         html += `
           <article class="week-card" data-open-day="${idx}">
             <div class="week-card-top">
-              <h3 class="week-card-title">${day.full} — ${day.title}</h3>
-              <span class="week-card-badge tabular ${isDone ? 'is-done' : ''}">${badgeText}</span>
+              <h3 class="week-card-title">${escapeHtml(day.full)} — ${escapeHtml(day.title)}</h3>
+              <span class="week-card-badge tabular ${isDone ? 'is-done' : ''}">${escapeHtml(badgeText)}</span>
             </div>
             <ul class="week-ex-list">${itemsHtml}</ul>
           </article>
@@ -1492,44 +2074,221 @@
 
       html += `
         <div class="footer-actions" style="justify-content:flex-end;">
-          <button class="btn btn-ghost" id="reset-week-btn">Сбросить всю неделю</button>
+          <button class="btn btn-ghost" id="reset-week-btn">Сбросить текущую неделю</button>
         </div>
       `;
 
       container.innerHTML = html;
-
       container.querySelectorAll('[data-open-day]').forEach((card) => {
         card.addEventListener('click', () => {
           state.selectedDay = Number(card.dataset.openDay);
           state.view = 'day';
+          editMode = false;
           saveState();
           render();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
-
       document.getElementById('reset-week-btn').addEventListener('click', resetWeek);
+    }
+
+    function renderHistoryEntryHtml(h) {
+      const dur = h.durationSec > 0 ? ` · ${formatMMSS(h.durationSec)}` : '';
+      const exLines = (h.exercises || []).map((ex) => {
+        if (typeof ex.doneSets === 'number') {
+          return `<li><strong>${escapeHtml(ex.name)}:</strong> <span class="tabular">${ex.doneSets}/${ex.totalSets} подх. (${escapeHtml(ex.reps || '')})</span></li>`;
+        }
+        // Compatibility with older history format
+        if (Array.isArray(ex.sets)) {
+          const sTxt = ex.sets.map((s) => (s.reps || '✓') + (s.weight && Number(s.weight) > 0 ? ` (${s.weight}кг)` : '')).join(', ');
+          return `<li><strong>${escapeHtml(ex.name)}:</strong> <span class="tabular">${escapeHtml(sTxt)}</span></li>`;
+        }
+        return '';
+      }).join('');
+
+      return `
+        <div class="hist-item">
+          <div class="hist-head">
+            <div>
+              <p class="hist-title">${escapeHtml(h.dayTitle)}</p>
+              <p class="hist-sub tabular">${escapeHtml(formatRuDate(h.date))}${dur} · ${h.completedSets}/${h.totalSets}</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-del-hist="${escapeHtml(h.id)}" title="Удалить запись">Удалить</button>
+          </div>
+          ${exLines ? `<ul class="hist-ex">${exLines}</ul>` : ''}
+        </div>
+      `;
+    }
+
+    function renderHistoryView() {
+      const container = document.getElementById('app-content');
+      const streak = computeStreak();
+      const totalWorkouts = state.history.length;
+
+      const today = new Date();
+      const todayStr = getLocalDateStr(today);
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      const workoutsInViewedMonth = state.history.filter((h) => (h.date || '').startsWith(monthPrefix)).length;
+
+      // Group history by date
+      const entriesByDate = {};
+      state.history.forEach((h) => {
+        if (!entriesByDate[h.date]) entriesByDate[h.date] = [];
+        entriesByDate[h.date].push(h);
+      });
+
+      // Build monthly calendar cells (Monday = 0 .. Sunday = 6)
+      const firstOfMonth = new Date(calYear, calMonth, 1);
+      const startOffset = (firstOfMonth.getDay() + 6) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      const cells = [];
+      for (let i = 0; i < startOffset; i++) {
+        cells.push('<div class="cal-cell empty"></div>');
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasW = Boolean(entriesByDate[ds] && entriesByDate[ds].length > 0);
+        const isToday = ds === todayStr;
+        const isSelected = ds === calSelectedDate;
+        const isFuture = ds > todayStr;
+
+        const cls = ['cal-cell', 'tabular'];
+        if (hasW) cls.push('has-workout');
+        if (isToday) cls.push('is-today');
+        if (isSelected) cls.push('is-selected');
+        if (isFuture && !hasW) cls.push('future');
+
+        cells.push(`
+          <button class="${cls.join(' ')}" type="button" data-cal-date="${ds}">
+            <span>${d}</span>
+            ${hasW ? '<span class="cal-dot"></span>' : ''}
+          </button>
+        `);
+      }
+
+      const selectedEntries = entriesByDate[calSelectedDate] || [];
+      const selectedHtml = selectedEntries.length > 0
+        ? selectedEntries.map(renderHistoryEntryHtml).join('')
+        : `<p style="font-size:13px; color:var(--text-secondary); margin:4px 0 0;">За эту дату тренировок нет.</p>`;
+
+      const recentHtml = state.history.length === 0
+        ? `<p style="font-size:13.5px; color:var(--text-secondary); margin:4px 0;">Пока нет сохранённых тренировок. После занятия нажми «Сохранить в историю» внизу дня.</p>`
+        : state.history.slice(0, 15).map(renderHistoryEntryHtml).join('');
+
+      container.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val tabular">${streak}</div>
+            <div class="stat-lbl">Дней подряд</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val tabular">${totalWorkouts}</div>
+            <div class="stat-lbl">Тренировок</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val tabular">${workoutsInViewedMonth}</div>
+            <div class="stat-lbl">В этом месяце</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="cal-header">
+            <h3 class="cal-month-title">${MONTHS_NOM[calMonth]} ${calYear}</h3>
+            <div class="cal-nav">
+              <button class="cal-nav-btn" type="button" id="cal-prev" aria-label="Предыдущий месяц">‹</button>
+              <button class="cal-nav-btn" type="button" id="cal-today">Сегодня</button>
+              <button class="cal-nav-btn" type="button" id="cal-next" aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="cal-grid">${cells.join('')}</div>
+          <div class="cal-selected-box">
+            <div class="cal-selected-head">
+              <p class="cal-selected-date">${escapeHtml(formatRuDate(calSelectedDate))}</p>
+            </div>
+            ${selectedHtml}
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 style="margin:0 0 10px; font-size:15.5px; font-weight:650;">Последние тренировки</h3>
+          ${recentHtml}
+        </section>
+
+        <section class="card">
+          <h3 style="margin:0 0 4px; font-size:15.5px; font-weight:650;">Резервная копия данных</h3>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Все записи хранятся в браузере на этом устройстве. Скачай файл копии, чтобы не потерять прогресс при очистке кеша или смене телефона.</p>
+          <div class="backup-row">
+            <button class="btn btn-primary" id="export-btn">Экспорт в JSON</button>
+            <button class="btn" id="import-btn">Импорт из JSON</button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('cal-prev').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderHistoryView();
+      });
+      document.getElementById('cal-next').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderHistoryView();
+      });
+      document.getElementById('cal-today').addEventListener('click', () => {
+        const n = new Date();
+        calYear = n.getFullYear();
+        calMonth = n.getMonth();
+        calSelectedDate = getLocalDateStr(n);
+        renderHistoryView();
+      });
+
+      container.querySelectorAll('[data-cal-date]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          calSelectedDate = btn.dataset.calDate;
+          renderHistoryView();
+        });
+      });
+
+      document.getElementById('export-btn').addEventListener('click', exportBackup);
+      document.getElementById('import-btn').addEventListener('click', () => {
+        document.getElementById('import-file-input').click();
+      });
+
+      container.querySelectorAll('[data-del-hist]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!confirm('Удалить эту запись из истории?')) return;
+          state.history = state.history.filter((h) => h.id !== btn.dataset.delHist);
+          saveState();
+          render();
+        });
+      });
     }
 
     function render() {
       document.getElementById('view-day-btn').classList.toggle('active', state.view === 'day');
       document.getElementById('view-week-btn').classList.toggle('active', state.view === 'week');
+      document.getElementById('view-history-btn').classList.toggle('active', state.view === 'history');
       renderDayStrip();
       if (state.view === 'day') renderDayView();
-      else renderWeekView();
+      else if (state.view === 'week') renderWeekView();
+      else renderHistoryView();
     }
 
-    // Global Controls
+    // =========================================================
+    // 8. GLOBAL EVENTS & BOOT
+    // =========================================================
     document.getElementById('view-day-btn').addEventListener('click', () => {
-      state.view = 'day';
-      saveState();
-      render();
+      state.view = 'day'; editMode = false; saveState(); render();
     });
-
     document.getElementById('view-week-btn').addEventListener('click', () => {
-      state.view = 'week';
-      saveState();
-      render();
+      state.view = 'week'; editMode = false; saveState(); render();
+    });
+    document.getElementById('view-history-btn').addEventListener('click', () => {
+      state.view = 'history'; editMode = false; saveState(); render();
     });
 
     document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -1542,23 +2301,35 @@
       state.sound = !state.sound;
       saveState();
       applySoundIcon();
+      showToast(state.sound ? 'Звук таймера включён' : 'Звук таймера выключен');
     });
 
-    document.getElementById('rest-minus').addEventListener('click', () => adjustRestTimer(-15));
-    document.getElementById('rest-plus').addEventListener('click', () => adjustRestTimer(15));
-    document.getElementById('rest-pause').addEventListener('click', toggleRestPause);
-    document.getElementById('rest-close').addEventListener('click', closeRestTimer);
+    document.getElementById('wakelock-toggle').addEventListener('click', () => {
+      state.wakeLockPref = !state.wakeLockPref;
+      saveState();
+      syncWakeLock();
+      showToast(state.wakeLockPref ? 'Экран не будет гаснуть' : 'Обычное выключение экрана');
+    });
 
-    // Register Service Worker for offline PWA support
+    document.getElementById('timer-minus').addEventListener('click', () => adjustCountdown(-15));
+    document.getElementById('timer-plus').addEventListener('click', () => adjustCountdown(15));
+    document.getElementById('timer-pause').addEventListener('click', toggleCountdownPause);
+    document.getElementById('timer-close').addEventListener('click', closeCountdown);
+
+    document.getElementById('import-file-input').addEventListener('change', (e) => {
+      handleImportFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // Init
     applyTheme();
     applySoundIcon();
+    syncWakeLock();
     render();
   </script>
 </body>
