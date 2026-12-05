@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F4F2" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Тренировки" />
+  <title>План тренировок</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #F4F4F2;
+      --surface: #FFFFFF;
+      --surface-muted: #ECECE8;
+      --border: #E2E2DC;
+      --border-strong: #CECEC6;
+      --text: #171715;
+      --text-secondary: #63635C;
+      --text-tertiary: #8E8E86;
+      --accent: #171715;
+      --accent-text: #FFFFFF;
+      --done: #15803D;
+      --done-bg: #ECFDF3;
+      --done-border: #BBF7D0;
+      --danger: #B91C1C;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --timer-bg: #171715;
+      --timer-text: #F7F7F5;
+      --timer-muted: #A1A19A;
+      --timer-btn: #2A2A27;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111110;
+      --surface: #1B1B19;
+      --surface-muted: #242421;
+      --border: #2C2C28;
+      --border-strong: #3E3E38;
+      --text: #F2F2EE;
+      --text-secondary: #9C9C94;
+      --text-tertiary: #6F6F68;
+      --accent: #F2F2EE;
+      --accent-text: #111110;
+      --done: #22C55E;
+      --done-bg: #132A1C;
+      --done-border: #1E462E;
+      --danger: #F87171;
+      --timer-bg: #22221F;
+      --timer-text: #F2F2EE;
+      --timer-muted: #9C9C94;
+      --timer-btn: #32322D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 32px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn.muted {
+      color: var(--text-tertiary);
+    }
+
+    /* Segmented View Switch */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-muted);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 550;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Weekday Strip */
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .day-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 4px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .day-pill .d-short {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .day-pill .d-tag {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .day-pill .d-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .day-pill.partial .d-dot {
+      background: var(--text-secondary);
+    }
+
+    .day-pill.done .d-dot {
+      background: var(--done);
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .day-pill.active .d-tag {
+      color: var(--accent-text);
+      opacity: 0.78;
+    }
+
+    .day-pill.active .d-dot {
+      background: var(--accent-text);
+      opacity: 0.4;
+    }
+
+    .day-pill.active.done .d-dot {
+      background: var(--done);
+      opacity: 1;
+    }
+
+    /* Summary Card + Stopwatch */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .day-meta {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .progress-wrap {
+      margin-top: 4px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-muted);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--done);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Stopwatch Bar */
+    .stopwatch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sw-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sw-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+    }
+
+    .sw-time {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .sw-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 8px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    /* Phase (Warmup / Cooldown) Check Row */
+    .phase-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+      color: transparent;
+    }
+
+    .phase-row.checked .check-box {
+      background: var(--done);
+      border-color: var(--done);
+      color: #FFFFFF;
+    }
+
+    .phase-row.checked .phase-title {
+      text-decoration: line-through;
+      color: var(--text-tertiary);
+    }
+
+    .phase-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+
+    .phase-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Exercise Card */
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ex-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .ex-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .ex-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .spec-pill {
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .spec-pill.rest-trigger {
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spec-pill.rest-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+
+    .set-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .set-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .set-btn .s-num {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .set-btn .s-reps {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .set-btn.checked {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done);
+    }
+
+    .set-btn.checked .s-num {
+      color: var(--done);
+    }
+
+    /* Collapsible Technique & Progression */
+    details.tip-box {
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    details.tip-box summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.tip-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.tip-box summary .chev {
+      transition: transform 0.2s ease;
+    }
+
+    details.tip-box[open] summary .chev {
+      transform: rotate(180deg);
+    }
+
+    .tip-content {
+      margin: 8px 0 2px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Week Overview Mode */
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .week-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .week-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .week-card-title {
+      font-size: 15px;
+      font-weight: 650;
+      margin: 0;
+    }
+
+    .week-card-badge {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .week-card-badge.is-done {
+      color: var(--done);
+      font-weight: 600;
+    }
+
+    .week-ex-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .week-ex-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .week-ex-item span:first-child {
+      color: var(--text);
+    }
+
+    .week-ex-item span:last-child {
+      white-space: nowrap;
+    }
+
+    /* Footer Actions & Progression */
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .prog-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prog-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Sticky Bottom Rest Timer Bar */
+    .rest-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transform: translateY(120%);
+      transition: transform 0.22s ease;
+    }
+
+    .rest-bar.visible {
+      transform: translateY(0);
+    }
+
+    .rest-inner {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 688px;
+      background: var(--timer-bg);
+      color: var(--timer-text);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .rest-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 3px;
+      background: var(--done);
+      transition: width 0.2s linear;
+    }
+
+    .rest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rest-info {
+      min-width: 0;
+    }
+
+    .rest-label {
+      font-size: 11px;
+      color: var(--timer-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rest-clock {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .rest-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .r-btn {
+      appearance: none;
+      border: none;
+      background: var(--timer-btn);
+      color: var(--timer-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .r-btn:active {
+      opacity: 0.8;
+    }
+
+    .r-btn.close {
+      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 480px) {
+      .day-pill {
+        padding: 7px 2px;
+      }
+      .day-pill .d-tag {
+        font-size: 9px;
+      }
+      .rest-clock {
+        font-size: 21px;
+      }
+      .r-btn {
+        padding: 7px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>План тренировок</h1>
+        <p>Турник и гантель 3–5 кг · 20–25 мин/день</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="sound-toggle" aria-label="Звук таймера" title="Звук таймера"></button>
+        <button class="icon-btn" id="theme-toggle" aria-label="Сменить тему" title="Сменить тему"></button>
+      </div>
+    </header>
+
+    <div class="segmented" role="tablist">
+      <button class="seg-btn active" id="view-day-btn" role="tab">По дням</button>
+      <button class="seg-btn" id="view-week-btn" role="tab">Вся неделя</button>
+    </div>
+
+    <div id="day-strip" class="day-strip"></div>
+
+    <main id="app-content"></main>
+
+    <div class="card">
+      <details class="tip-box" style="margin-top:0; border-top:none; padding-top:0;">
+        <summary>
+          <span>Правила прогрессии и восстановления</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ol class="prog-list">
+          <li><strong>Запас 1–2 повторения.</strong> Заканчивай рабочий подход, когда чувствуешь, что смог бы сделать ещё максимум 1–2 чистых повторения без нарушения техники.</li>
+          <li><strong>Усложнение при лёгкости.</strong> Когда уверенно закрываешь верхнюю границу во всех подходах (например, 4×10 подтягиваний), замедляй опускание до 3 секунд, добавляй паузу в нижней точке или надевай плотный рюкзак (+3–5 кг).</li>
+          <li><strong>Сон и питание.</strong> Спи 8–9 часов и не пропускай полноценные приёмы пищи с белковой основой (яйца, мясо, рыба, творог) и сложными углеводами (крупы, макароны, картофель).</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <!-- Sticky Rest Timer -->
+  <div class="rest-bar" id="rest-bar" aria-live="polite">
+    <div class="rest-inner">
+      <div class="rest-progress" id="rest-progress" style="width: 100%;"></div>
+      <div class="rest-row">
+        <div class="rest-info">
+          <div class="rest-label" id="rest-label">Отдых</div>
+          <div class="rest-clock tabular" id="rest-clock">01:30</div>
+        </div>
+        <div class="rest-btns">
+          <button class="r-btn tabular" id="rest-minus">−15 с</button>
+          <button class="r-btn tabular" id="rest-plus">+15 с</button>
+          <button class="r-btn" id="rest-pause">Пауза</button>
+          <button class="r-btn close" id="rest-close" aria-label="Закрыть таймер">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PULL_EXERCISES = [
+      {
+        id: 'pull_wide',
+        name: 'Подтягивания прямым хватом',
+        sets: 4,
+        reps: '6–10 повт.',
+        rest: 90,
+        tip: 'Прямой хват чуть шире плеч, сведи лопатки и тяни грудь к перекладине без рывков ногами. Плавно опускайся 2–3 сек до полного выпрямления рук. Если в последних подходах не дотягиваешь до 6 раз, добивай оставшиеся медленным опусканием за 4 сек.'
+      },
+      {
+        id: 'pull_chin',
+        name: 'Подтягивания обратным хватом',
+        sets: 3,
+        reps: '6–10 повт.',
+        rest: 90,
+        tip: 'Ладони к себе на ширине плеч, направляй локти строго вниз перед корпусом. В верхней точке задержись на секунду, чтобы максимально включить бицепс и широчайшие мышцы.'
+      },
+      {
+        id: 'pull_rear_delt',
+        name: 'Махи гантелью в наклоне одной рукой',
+        sets: 3,
+        reps: '15–20 на руку',
+        rest: 45,
+        tip: 'Сядь на край стула или кровати, наклони корпус почти параллельно полу и обопрись свободной рукой о колено. Поднимай гантель 3–5 кг через сторону чуть согнутой рукой до уровня плеча без раскачки. Работа по одной руке без пауз между сторонами.'
+      }
+    ];
+
+    const PUSH_EXERCISES = [
+      {
+        id: 'push_decline',
+        name: 'Отжимания с ногами на возвышенности',
+        sets: 4,
+        reps: '10–15 повт.',
+        rest: 75,
+        tip: 'Поставь носки на край кровати или прочного стула, кисти чуть шире плеч, корпус держи в одну ровную линию. Опускайся грудью почти до пола под контролем, затем мощно выжимайся вверх. Когда 4×15 станут лёгкими, замедляй опускание до 3 сек.'
+      },
+      {
+        id: 'push_pike',
+        name: 'Отжимания уголком',
+        sets: 3,
+        reps: '8–12 повт.',
+        rest: 75,
+        tip: 'Встань в упор лёжа и подшагни стопами ближе к ладоням, подняв таз высоко вверх (перевёрнутая буква V). Опускай макушку вперёд перед линией ладоней и выжимайся обратно вверх.'
+      },
+      {
+        id: 'push_lateral',
+        name: 'Махи гантелью в сторону одной рукой',
+        sets: 3,
+        reps: '15–20 на руку',
+        rest: 45,
+        tip: 'Встань прямо, слегка наклони корпус в рабочую сторону или придерживайся свободной рукой за дверной косяк. Поднимай гантель 3–5 кг через сторону до параллели с полом, ведя движение локтем, и медленно опускай обратно.'
+      }
+    ];
+
+    const LEGS_EXERCISES = [
+      {
+        id: 'legs_bulgarian',
+        name: 'Болгарские выпады с гантелью',
+        sets: 4,
+        reps: '10–14 на ногу',
+        rest: 60,
+        tip: 'Положи подъём задней стопы на диван или стул, держи гантель у груди двумя руками или в руке, противоположной опорной ноге. Опускайся до параллели бедра с полом, колено по линии носка. Для усложнения — пауза 1–2 сек внизу или рюкзак с книгами.'
+      },
+      {
+        id: 'legs_bridge',
+        name: 'Ягодичный мостик на одной ноге',
+        sets: 3,
+        reps: '12–16 на ногу',
+        rest: 45,
+        tip: 'Ляг на спину, одну ногу согни с опорой на пятку, вторую вытяни вверх, гантель положи на таз и придерживай рукой. Толкай таз вверх до прямой линии от плеч до колена, напрягая заднюю поверхность бедра и ягодицу, плавно опускайся.'
+      },
+      {
+        id: 'legs_hanging',
+        name: 'Подъём ног в висе на турнике',
+        sets: 3,
+        reps: '10–15 повт.',
+        rest: 60,
+        tip: 'Повисни на турнике, напряги плечи и подкрути таз вперёд, чтобы не раскачиваться. Поднимай прямые или слегка согнутые ноги выше параллели с полом на выдохе и медленно опускай вниз.'
+      }
+    ];
+
+    const RECOVERY_EXERCISES = [
+      {
+        id: 'rec_mobility',
+        name: 'Суставная разминка всего тела',
+        sets: 1,
+        reps: '5 мин',
+        rest: 30,
+        tip: 'Плавные круговые движения шеей, плечами, локтями, грудным отделом, тазом, коленями и голеностопом в спокойном темпе без боли.'
+      },
+      {
+        id: 'rec_hang',
+        name: 'Декомпрессионный вис на турнике',
+        sets: 3,
+        reps: '20–30 сек',
+        rest: 45,
+        tip: 'Расслабленный пассивный вис на перекладине для разгрузки позвоночника, растяжки плеч и широчайших мышц после тренировочной недели.'
+      },
+      {
+        id: 'rec_stretch',
+        name: 'Спокойная растяжка всего тела',
+        sets: 1,
+        reps: '8–10 мин',
+        rest: 0,
+        tip: 'Растяжка грудных мышц, спины, квадрицепсов, задней поверхности бёдер и ягодиц по 30–45 сек в каждом положении с ровным глубоким дыханием.'
+      }
+    ];
+
+    const SCHEDULE = [
+      {
+        id: 'mon', short: 'Пн', full: 'Понедельник', tag: 'Тяга',
+        title: 'Тяга: спина и руки', duration: '22–25 мин',
+        warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
+        cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
+        exercises: PULL_EXERCISES
+      },
+      {
+        id: 'tue', short: 'Вт', full: 'Вторник', tag: 'Жим',
+        title: 'Жим: грудь и плечи', duration: '20–25 мин',
+        warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
+        cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
+        exercises: PUSH_EXERCISES
+      },
+      {
+        id: 'wed', short: 'Ср', full: 'Среда', tag: 'Ноги',
+        title: 'Ноги и пресс', duration: '20–25 мин',
+        warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
+        cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
+        exercises: LEGS_EXERCISES
+      },
+      {
+        id: 'thu', short: 'Чт', full: 'Четверг', tag: 'Тяга',
+        title: 'Тяга: спина и руки', duration: '22–25 мин',
+        warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
+        cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
+        exercises: PULL_EXERCISES
+      },
+      {
+        id: 'fri', short: 'Пт', full: 'Пятница', tag: 'Жим',
+        title: 'Жим: грудь и плечи', duration: '20–25 мин',
+        warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
+        cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
+        exercises: PUSH_EXERCISES
+      },
+      {
+        id: 'sat', short: 'Сб', full: 'Суббота', tag: 'Ноги',
+        title: 'Ноги и пресс', duration: '20–25 мин',
+        warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
+        cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
+        exercises: LEGS_EXERCISES
+      },
+      {
+        id: 'sun', short: 'Вс', full: 'Воскресенье', tag: 'Отдых',
+        title: 'Активное восстановление', duration: '15–20 мин',
+        warmup: null,
+        cooldown: null,
+        exercises: RECOVERY_EXERCISES
+      }
+    ];
+
+    const STORAGE_KEY = 'workout_tracker_state_v2';
+
+    function getTodayIndex() {
+      const d = new Date().getDay();
+      return d === 0 ? 6 : d - 1;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        checked: {},
+        theme: 'light',
+        sound: true,
+        view: 'day',
+        selectedDay: getTodayIndex()
+      };
+    }
+
+    let state = loadState();
+    if (typeof state.selectedDay !== 'number' || state.selectedDay < 0 || state.selectedDay > 6) {
+      state.selectedDay = getTodayIndex();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Icons SVG
+    const ICONS = {
+      sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+      moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+      volOn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      volOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>',
+      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+      clock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      chev: '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+    };
+
+    // Theme & Sound setup
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('theme-toggle').innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+      const meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#111110' : '#F4F4F2');
+    }
+
+    function applySoundIcon() {
+      const btn = document.getElementById('sound-toggle');
+      btn.innerHTML = state.sound ? ICONS.volOn : ICONS.volOff;
+      btn.classList.toggle('muted', !state.sound);
+    }
+
+    // Web Audio Double Beep
+    let audioCtx = null;
+    function playRestDoneSound() {
+      if (navigator.vibrate) {
+        try { navigator.vibrate([180, 90, 180]); } catch (e) {}
+      }
+      if (!state.sound) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        [0, 0.22].forEach((offset) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now + offset);
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.17);
+        });
+      } catch (e) {}
+    }
+
+    function formatMMSS(totalSec) {
+      const s = Math.max(0, Math.ceil(totalSec));
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+    }
+
+    // Workout Stopwatch (timestamp-accurate)
+    let swRunning = false;
+    let swAccumulatedMs = 0;
+    let swStartedAt = null;
+    let swInterval = null;
+
+    function getStopwatchSeconds() {
+      const ms = swAccumulatedMs + (swRunning && swStartedAt ? Date.now() - swStartedAt : 0);
+      return Math.floor(ms / 1000);
+    }
+
+    function updateStopwatchDisplay() {
+      const el = document.getElementById('sw-time');
+      if (el) el.textContent = formatMMSS(getStopwatchSeconds());
+    }
+
+    function toggleStopwatch() {
+      if (swRunning) {
+        swAccumulatedMs += Date.now() - swStartedAt;
+        swRunning = false;
+        swStartedAt = null;
+        clearInterval(swInterval);
+        swInterval = null;
+      } else {
+        swRunning = true;
+        swStartedAt = Date.now();
+        swInterval = setInterval(updateStopwatchDisplay, 250);
+      }
+      render();
+    }
+
+    function resetStopwatch() {
+      swRunning = false;
+      swAccumulatedMs = 0;
+      swStartedAt = null;
+      clearInterval(swInterval);
+      swInterval = null;
+      updateStopwatchDisplay();
+      render();
+    }
+
+    // Rest Timer (timestamp-accurate)
+    let restVisible = false;
+    let restRunning = false;
+    let restTotalSec = 60;
+    let restRemainingMs = 60000;
+    let restEndAt = null;
+    let restLabel = 'Отдых';
+    let restInterval = null;
+
+    function startRestTimer(seconds, label) {
+      if (!seconds || seconds <= 0) return;
+      restVisible = true;
+      restTotalSec = seconds;
+      restRemainingMs = seconds * 1000;
+      restEndAt = Date.now() + restRemainingMs;
+      restRunning = true;
+      restLabel = label || 'Отдых';
+      clearInterval(restInterval);
+      restInterval = setInterval(tickRestTimer, 200);
+      updateRestUI();
+    }
+
+    function tickRestTimer() {
+      if (!restRunning) return;
+      const left = restEndAt - Date.now();
+      if (left <= 0) {
+        restRemainingMs = 0;
+        restRunning = false;
+        clearInterval(restInterval);
+        restInterval = null;
+        playRestDoneSound();
+        updateRestUI();
+        return;
+      }
+      restRemainingMs = left;
+      updateRestUI();
+    }
+
+    function adjustRestTimer(deltaSec) {
+      if (!restVisible) return;
+      const currentMs = restRunning ? Math.max(0, restEndAt - Date.now()) : restRemainingMs;
+      const nextMs = Math.max(5000, currentMs + deltaSec * 1000);
+      restRemainingMs = nextMs;
+      if (nextMs / 1000 > restTotalSec) restTotalSec = Math.ceil(nextMs / 1000);
+      if (restRunning) {
+        restEndAt = Date.now() + nextMs;
+      }
+      updateRestUI();
+    }
+
+    function toggleRestPause() {
+      if (!restVisible) return;
+      if (restRemainingMs <= 0) {
+        startRestTimer(restTotalSec, restLabel);
+        return;
+      }
+      if (restRunning) {
+        restRemainingMs = Math.max(0, restEndAt - Date.now());
+        restRunning = false;
+        clearInterval(restInterval);
+        restInterval = null;
+      } else {
+        restRunning = true;
+        restEndAt = Date.now() + restRemainingMs;
+        restInterval = setInterval(tickRestTimer, 200);
+      }
+      updateRestUI();
+    }
+
+    function closeRestTimer() {
+      restVisible = false;
+      restRunning = false;
+      clearInterval(restInterval);
+      restInterval = null;
+      updateRestUI();
+    }
+
+    function updateRestUI() {
+      const bar = document.getElementById('rest-bar');
+      const clock = document.getElementById('rest-clock');
+      const label = document.getElementById('rest-label');
+      const prog = document.getElementById('rest-progress');
+      const pauseBtn = document.getElementById('rest-pause');
+
+      bar.classList.toggle('visible', restVisible);
+      if (!restVisible) return;
+
+      const secLeft = Math.ceil(restRemainingMs / 1000);
+      clock.textContent = secLeft === 0 ? 'Готово' : formatMMSS(secLeft);
+      label.textContent = 'Отдых · ' + restLabel;
+      const pct = restTotalSec > 0 ? Math.max(0, Math.min(100, (restRemainingMs / (restTotalSec * 1000)) * 100)) : 0;
+      prog.style.width = pct + '%';
+
+      if (secLeft === 0) {
+        pauseBtn.textContent = 'Повтор';
+      } else {
+        pauseBtn.textContent = restRunning ? 'Пауза' : 'Старт';
+      }
+    }
+
+    // Progress helpers
+    function getDayTaskKeys(day) {
+      const keys = [];
+      if (day.warmup) keys.push(`${day.id}:warmup`);
+      day.exercises.forEach((ex) => {
+        for (let i = 1; i <= ex.sets; i++) {
+          keys.push(`${day.id}:${ex.id}:${i}`);
+        }
+      });
+      if (day.cooldown) keys.push(`${day.id}:cooldown`);
+      return keys;
+    }
+
+    function getDayStats(day) {
+      const keys = getDayTaskKeys(day);
+      const done = keys.filter((k) => Boolean(state.checked[k])).length;
+      return { done, total: keys.length, pct: keys.length ? Math.round((done / keys.length) * 100) : 0 };
+    }
+
+    function toggleKey(key, restSec, exName) {
+      const next = !state.checked[key];
+      if (next) {
+        state.checked[key] = true;
+        if (restSec && restSec > 0) {
+          startRestTimer(restSec, exName);
+        }
+      } else {
+        delete state.checked[key];
+      }
+      saveState();
+      render();
+    }
+
+    function resetDay(day) {
+      const keys = getDayTaskKeys(day);
+      keys.forEach((k) => delete state.checked[k]);
+      saveState();
+      render();
+    }
+
+    function resetWeek() {
+      if (!confirm('Сбросить отметки за всю неделю?')) return;
+      state.checked = {};
+      saveState();
+      render();
+    }
+
+    // Render functions
+    function renderDayStrip() {
+      const strip = document.getElementById('day-strip');
+      if (state.view !== 'day') {
+        strip.style.display = 'none';
+        return;
+      }
+      strip.style.display = 'grid';
+      strip.innerHTML = SCHEDULE.map((day, idx) => {
+        const st = getDayStats(day);
+        const cls = ['day-pill'];
+        if (idx === state.selectedDay) cls.push('active');
+        if (st.done === st.total && st.total > 0) cls.push('done');
+        else if (st.done > 0) cls.push('partial');
+        return `
+          <button class="${cls.join(' ')}" data-day="${idx}">
+            <span class="d-short">${day.short}</span>
+            <span class="d-tag">${day.tag}</span>
+            <span class="d-dot"></span>
+          </button>
+        `;
+      }).join('');
+
+      strip.querySelectorAll('.day-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedDay = Number(btn.dataset.day);
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function renderDayView() {
+      const day = SCHEDULE[state.selectedDay];
+      const st = getDayStats(day);
+      const container = document.getElementById('app-content');
+
+      let html = `
+        <section class="card">
+          <div class="day-header">
+            <div>
+              <h2 class="day-title">${day.full} — ${day.title}</h2>
+              <p class="day-meta">Ориентир: ${day.duration} · ${day.exercises.length} упражнения</p>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-row">
+              <span>Выполнено за день</span>
+              <span class="tabular">${st.done} / ${st.total} (${st.pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${st.pct}%;"></div>
+            </div>
+          </div>
+          <div class="stopwatch">
+            <div class="sw-left">
+              <span class="sw-label">Секундомер тренировки</span>
+              <span class="sw-time tabular" id="sw-time">${formatMMSS(getStopwatchSeconds())}</span>
+            </div>
+            <div class="sw-controls">
+              <button class="btn btn-primary" id="sw-toggle">${swRunning ? 'Пауза' : (getStopwatchSeconds() > 0 ? 'Продолжить' : 'Старт')}</button>
+              <button class="btn" id="sw-reset">Сброс</button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      if (day.warmup) {
+        const wKey = `${day.id}:warmup`;
+        const wChecked = Boolean(state.checked[wKey]);
+        html += `
+          <section class="card">
+            <div class="phase-row ${wChecked ? 'checked' : ''}" data-phase-key="${wKey}">
+              <div class="check-box">${ICONS.check}</div>
+              <div>
+                <p class="phase-title">Разминка</p>
+                <p class="phase-desc">${day.warmup}</p>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      day.exercises.forEach((ex, exIdx) => {
+        const setButtons = [];
+        for (let i = 1; i <= ex.sets; i++) {
+          const sKey = `${day.id}:${ex.id}:${i}`;
+          const isChecked = Boolean(state.checked[sKey]);
+          setButtons.push(`
+            <button class="set-btn ${isChecked ? 'checked' : ''}"
+                    data-set-key="${sKey}"
+                    data-rest="${ex.rest}"
+                    data-ex-name="${ex.name}">
+              <span class="s-num">Подход ${i}</span>
+              <span class="s-reps tabular">${isChecked ? 'Готово' : ex.reps}</span>
+            </button>
+          `);
+        }
+
+        const restHtml = ex.rest > 0
+          ? `<button class="spec-pill rest-trigger tabular" data-manual-rest="${ex.rest}" data-ex-name="${ex.name}" title="Запустить таймер отдыха">${ICONS.clock} Отдых ${ex.rest} с</button>`
+          : `<span class="spec-pill">Без таймера</span>`;
+
+        html += `
+          <article class="card">
+            <div class="ex-header">
+              <div>
+                <div class="ex-num">Упражнение ${exIdx + 1}</div>
+                <h3 class="ex-name">${ex.name}</h3>
+                <div class="ex-specs">
+                  <span class="spec-pill tabular">${ex.sets} × ${ex.reps}</span>
+                  ${restHtml}
+                </div>
+              </div>
+            </div>
+            <div class="sets-grid">${setButtons.join('')}</div>
+            <details class="tip-box">
+              <summary>
+                <span>Техника и совет</span>
+                ${ICONS.chev}
+              </summary>
+              <p class="tip-content">${ex.tip}</p>
+            </details>
+          </article>
+        `;
+      });
+
+      if (day.cooldown) {
+        const cKey = `${day.id}:cooldown`;
+        const cChecked = Boolean(state.checked[cKey]);
+        html += `
+          <section class="card">
+            <div class="phase-row ${cChecked ? 'checked' : ''}" data-phase-key="${cKey}">
+              <div class="check-box">${ICONS.check}</div>
+              <div>
+                <p class="phase-title">Заминка</p>
+                <p class="phase-desc">${day.cooldown}</p>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      html += `
+        <div class="footer-actions">
+          <button class="btn btn-ghost" id="reset-day-btn">Сбросить этот день</button>
+          <button class="btn btn-ghost" id="reset-week-btn">Сбросить всю неделю</button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      // Bind events
+      document.getElementById('sw-toggle').addEventListener('click', toggleStopwatch);
+      document.getElementById('sw-reset').addEventListener('click', resetStopwatch);
+      document.getElementById('reset-day-btn').addEventListener('click', () => resetDay(day));
+      document.getElementById('reset-week-btn').addEventListener('click', resetWeek);
+
+      container.querySelectorAll('[data-phase-key]').forEach((el) => {
+        el.addEventListener('click', () => toggleKey(el.dataset.phaseKey, 0, ''));
+      });
+
+      container.querySelectorAll('[data-set-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleKey(btn.dataset.setKey, Number(btn.dataset.rest), btn.dataset.exName);
+        });
+      });
+
+      container.querySelectorAll('[data-manual-rest]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          startRestTimer(Number(btn.dataset.manualRest), btn.dataset.exName);
+        });
+      });
+    }
+
+    function renderWeekView() {
+      const container = document.getElementById('app-content');
+      let totalDone = 0;
+      let totalAll = 0;
+      SCHEDULE.forEach((d) => {
+        const s = getDayStats(d);
+        totalDone += s.done;
+        totalAll += s.total;
+      });
+      const weekPct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+
+      let html = `
+        <section class="card">
+          <div class="progress-row">
+            <span style="font-weight:600; color:var(--text);">Прогресс за неделю</span>
+            <span class="tabular">${totalDone} / ${totalAll} (${weekPct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${weekPct}%;"></div>
+          </div>
+        </section>
+      `;
+
+      SCHEDULE.forEach((day, idx) => {
+        const st = getDayStats(day);
+        const isDone = st.done === st.total && st.total > 0;
+        const badgeText = isDone ? 'Выполнено' : `${day.duration} · ${st.done}/${st.total}`;
+        const itemsHtml = day.exercises.map((ex) => {
+          const restTxt = ex.rest > 0 ? ` · отд. ${ex.rest}с` : '';
+          return `
+            <li class="week-ex-item">
+              <span>${ex.name}</span>
+              <span class="tabular">${ex.sets}×${ex.reps}${restTxt}</span>
+            </li>
+          `;
+        }).join('');
+
+        html += `
+          <article class="week-card" data-open-day="${idx}">
+            <div class="week-card-top">
+              <h3 class="week-card-title">${day.full} — ${day.title}</h3>
+              <span class="week-card-badge tabular ${isDone ? 'is-done' : ''}">${badgeText}</span>
+            </div>
+            <ul class="week-ex-list">${itemsHtml}</ul>
+          </article>
+        `;
+      });
+
+      html += `
+        <div class="footer-actions" style="justify-content:flex-end;">
+          <button class="btn btn-ghost" id="reset-week-btn">Сбросить всю неделю</button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('[data-open-day]').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.selectedDay = Number(card.dataset.openDay);
+          state.view = 'day';
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('reset-week-btn').addEventListener('click', resetWeek);
+    }
+
+    function render() {
+      document.getElementById('view-day-btn').classList.toggle('active', state.view === 'day');
+      document.getElementById('view-week-btn').classList.toggle('active', state.view === 'week');
+      renderDayStrip();
+      if (state.view === 'day') renderDayView();
+      else renderWeekView();
+    }
+
+    // Global Controls
+    document.getElementById('view-day-btn').addEventListener('click', () => {
+      state.view = 'day';
+      saveState();
+      render();
+    });
+
+    document.getElementById('view-week-btn').addEventListener('click', () => {
+      state.view = 'week';
+      saveState();
+      render();
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      state.sound = !state.sound;
+      saveState();
+      applySoundIcon();
+    });
+
+    document.getElementById('rest-minus').addEventListener('click', () => adjustRestTimer(-15));
+    document.getElementById('rest-plus').addEventListener('click', () => adjustRestTimer(15));
+    document.getElementById('rest-pause').addEventListener('click', toggleRestPause);
+    document.getElementById('rest-close').addEventListener('click', closeRestTimer);
+
+    // Register Service Worker for offline PWA support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Init
+    applyTheme();
+    applySoundIcon();
+    render();
+  </script>
+</body>
+</html>
