@@ -29,6 +29,9 @@
       --work: #C2410C;
       --work-bg: #FFF7ED;
       --work-border: #FED7AA;
+      --muscle-bg: #FEF2F2;
+      --muscle-text: #B91C1C;
+      --muscle-border: #FECACA;
       --danger: #B91C1C;
       --radius-lg: 14px;
       --radius-md: 10px;
@@ -56,6 +59,9 @@
       --work: #FB923C;
       --work-bg: #2B1A10;
       --work-border: #5A3117;
+      --muscle-bg: #2D1616;
+      --muscle-text: #FCA5A5;
+      --muscle-border: #5C2323;
       --danger: #F87171;
       --timer-bg: #22221F;
       --timer-text: #F2F2EE;
@@ -92,7 +98,7 @@
       padding: 16px 16px 32px;
     }
 
-    /* Header */
+    /* Шапка */
     .topbar {
       display: flex;
       align-items: center;
@@ -144,7 +150,7 @@
       color: var(--done);
     }
 
-    /* Segmented View Switch */
+    /* Сегментный переключатель вкладок */
     .segmented {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -174,7 +180,7 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
-    /* Weekday Strip */
+    /* Полоса дней недели */
     .day-strip {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -224,7 +230,7 @@
     .day-pill.active .d-dot { background: var(--accent-text); opacity: 0.4; }
     .day-pill.active.done .d-dot { background: var(--done); opacity: 1; }
 
-    /* Cards */
+    /* Карточки */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -275,7 +281,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Stopwatch Bar */
+    /* Секундомер */
     .stopwatch {
       display: flex;
       align-items: center;
@@ -295,7 +301,7 @@
     .sw-time { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
     .sw-controls { display: flex; gap: 6px; }
 
-    /* Buttons */
+    /* Кнопки */
     .btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -340,7 +346,7 @@
     .btn-ghost:hover { background: var(--surface-muted); color: var(--text); }
     .btn-sm { padding: 5px 9px; font-size: 12px; }
 
-    /* Phase Row */
+    /* Разминка / Заминка */
     .phase-row {
       display: flex;
       align-items: flex-start;
@@ -374,7 +380,7 @@
     .phase-title { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
     .phase-desc { font-size: 13px; color: var(--text-secondary); margin: 0; }
 
-    /* Exercise Card */
+    /* Карточка упражнения */
     .ex-header {
       display: flex;
       justify-content: space-between;
@@ -393,6 +399,24 @@
       font-size: 16px;
       font-weight: 650;
       letter-spacing: -0.01em;
+    }
+    .ex-muscles-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .ex-muscle-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 550;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--muscle-bg);
+      color: var(--muscle-text);
+      border: 1px solid var(--muscle-border);
+      line-height: 1.3;
     }
     .ex-specs {
       display: flex;
@@ -421,10 +445,10 @@
       color: var(--work);
     }
 
-    /* Single-Tap Set Buttons (v1 style) */
+    /* Сетка однонажимных кнопок подходов */
     .sets-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 8px;
       margin: 12px 0 8px;
     }
@@ -434,29 +458,47 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      padding: 10px 8px;
+      padding: 11px 10px;
       border-radius: var(--radius-md);
       font-family: inherit;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      transition: all 0.15s ease;
+      justify-content: center;
+      gap: 3px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
     .set-btn:hover { border-color: var(--border-strong); }
     .set-btn:active { transform: scale(0.98); }
-    .set-btn .s-num { font-size: 11px; color: var(--text-secondary); }
-    .set-btn .s-reps { font-size: 13px; font-weight: 600; }
+
+    .set-btn .s-num {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .set-btn .s-reps {
+      font-size: 13.5px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .set-btn.checked {
       background: var(--done-bg);
       border-color: var(--done-border);
       color: var(--done);
     }
-    .set-btn.checked .s-num { color: var(--done); }
 
-    /* Collapsible Technique */
+    .set-btn.checked .s-num {
+      color: var(--done);
+      opacity: 0.85;
+    }
+
+    /* Блок техники и работающих мышц */
     details.tip-box {
       margin-top: 8px;
       border-top: 1px solid var(--border);
@@ -477,14 +519,64 @@
     details.tip-box summary .chev { transition: transform 0.2s ease; }
     details.tip-box[open] summary .chev { transform: rotate(180deg); }
 
-    .tip-content {
-      margin: 8px 0 2px;
-      font-size: 13px;
+    .muscles-panel {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .muscles-panel-title {
+      font-size: 11.5px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+      margin: 0;
+    }
+    .muscle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .muscle-row-label {
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-secondary);
-      line-height: 1.52;
+      margin-right: 2px;
+    }
+    .muscle-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 550;
+      padding: 3px 8px;
+      border-radius: 99px;
+      line-height: 1.3;
+    }
+    .muscle-pill.primary {
+      background: var(--muscle-bg);
+      color: var(--muscle-text);
+      border: 1px solid var(--muscle-border);
+    }
+    .muscle-pill.secondary {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
     }
 
-    /* Finish Day CTA */
+    .tip-content {
+      margin: 10px 0 2px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.54;
+    }
+
+    /* Завершить тренировку */
     .finish-card {
       display: flex;
       flex-wrap: wrap;
@@ -494,8 +586,56 @@
     }
     .finish-text h4 { margin: 0; font-size: 14.5px; font-weight: 650; }
     .finish-text p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+    .finish-status {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--done);
+      font-weight: 550;
+    }
 
-    /* Week Overview */
+    /* Карта всех мышечных групп недели */
+    .muscle-map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mm-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+    }
+    .mm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .mm-name {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .mm-days {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muscle-text);
+      background: var(--muscle-bg);
+      border: 1px solid var(--muscle-border);
+      padding: 1px 6px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .mm-ex {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Вкладка "Вся неделя" */
     .week-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -534,7 +674,7 @@
     .week-ex-item span:first-child { color: var(--text); }
     .week-ex-item span:last-child { white-space: nowrap; }
 
-    /* History & Real Monthly Calendar */
+    /* Вкладка "История" и календарь */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -558,33 +698,33 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .cal-month-title {
+    .cal-title {
+      margin: 0;
       font-size: 15.5px;
       font-weight: 650;
-      margin: 0;
-      text-transform: capitalize;
+      letter-spacing: -0.01em;
     }
     .cal-nav {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .cal-nav-btn {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      height: 30px;
-      min-width: 30px;
-      padding: 0 8px;
-      border-radius: 7px;
-      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .cal-nav-btn:hover { border-color: var(--border-strong); background: var(--surface-muted); }
 
@@ -602,79 +742,83 @@
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 5px;
     }
 
-    .cal-cell {
+    .cal-day {
       appearance: none;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
+      border-radius: var(--radius-sm);
+      height: 40px;
+      padding: 4px 2px;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 500;
-      aspect-ratio: 1 / 1;
-      max-height: 44px;
-      width: 100%;
-      border-radius: 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
-      position: relative;
-      transition: background 0.12s ease, border-color 0.12s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .cal-cell:hover { background: var(--surface-muted); }
-    .cal-cell.empty { pointer-events: none; cursor: default; }
-    .cal-cell.future { color: var(--text-tertiary); }
-    .cal-cell.has-workout {
+    .cal-day:hover:not(.empty) { background: var(--surface-muted); }
+    .cal-day.empty { cursor: default; pointer-events: none; }
+    .cal-day.future { color: var(--text-tertiary); }
+
+    .cal-day.has-workout {
       background: var(--done-bg);
       border-color: var(--done-border);
       color: var(--done);
       font-weight: 650;
     }
-    .cal-cell.is-today {
+    .cal-day.has-workout:hover { opacity: 0.9; }
+
+    .cal-day.today {
       border-color: var(--text);
       font-weight: 700;
     }
-    .cal-cell.is-selected {
+    .cal-day.selected {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-text);
-      font-weight: 650;
     }
+    .cal-day.selected .cal-dot { background: var(--accent-text); }
+
     .cal-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: var(--done);
+      background: transparent;
     }
-    .cal-cell.is-selected .cal-dot { background: var(--done); }
+    .cal-day.has-workout .cal-dot { background: var(--done); }
 
-    .cal-selected-box {
+    .cal-detail {
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
-    .cal-selected-head {
+    .cal-detail-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .cal-selected-date {
+    .cal-detail-date {
       font-size: 13.5px;
       font-weight: 650;
       margin: 0;
     }
-
-    .hist-item {
-      border-top: 1px solid var(--border);
-      padding: 11px 0;
+    .cal-empty-msg {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
     }
+
+    .hist-item { border-top: 1px solid var(--border); padding: 11px 0; }
     .hist-item:first-child { border-top: none; padding-top: 0; }
     .hist-head {
       display: flex;
@@ -685,7 +829,7 @@
     .hist-title { font-size: 14.5px; font-weight: 600; margin: 0; }
     .hist-sub { font-size: 12px; color: var(--text-secondary); margin: 2px 0 0; }
     .hist-ex {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       padding: 0;
       list-style: none;
       font-size: 12.5px;
@@ -695,16 +839,9 @@
       gap: 3px;
     }
     .hist-ex strong { color: var(--text); font-weight: 550; }
+    .backup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
-    /* Backup Card */
-    .backup-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* Edit Mode Controls */
+    /* Режим редактирования дня */
     .edit-banner {
       background: var(--surface-muted);
       border: 1px dashed var(--border-strong);
@@ -733,17 +870,9 @@
       gap: 8px;
       margin-top: 8px;
     }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
-    .field label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
     .field input, .field textarea {
       appearance: none;
       width: 100%;
@@ -757,9 +886,8 @@
       outline: none;
     }
     .field input:focus, .field textarea:focus { border-color: var(--accent); }
-    .field textarea { resize: vertical; min-height: 64px; }
+    .field textarea { resize: vertical; min-height: 68px; }
 
-    /* Footer Actions & Progression */
     .footer-actions {
       display: flex;
       justify-content: space-between;
@@ -780,7 +908,7 @@
     }
     .prog-list strong { color: var(--text); font-weight: 600; }
 
-    /* Sticky Bottom Timer Bar */
+    /* Закреплённый нижний таймер */
     .timer-bar {
       position: fixed;
       left: 0;
@@ -852,7 +980,7 @@
       justify-content: center;
     }
 
-    /* Toast */
+    /* Уведомление сверху (Toast) */
     .toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
@@ -872,9 +1000,36 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 480px) {
+    /* Модальное окно подтверждения */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 340px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 650; }
+    .modal-desc { margin: 6px 0 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.45; }
+    .modal-actions { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; }
+
+    @media (max-width: 520px) {
       .day-pill { padding: 7px 2px; }
       .day-pill .d-tag { font-size: 9px; }
+      .sets-grid { grid-template-columns: repeat(2, 1fr); }
+      .muscle-map-grid { grid-template-columns: 1fr; }
       .timer-clock { font-size: 21px; }
       .r-btn { padding: 7px 8px; }
       .edit-grid { grid-template-columns: 1fr; }
@@ -883,6 +1038,18 @@
 </head>
 <body>
   <div class="toast" id="toast"></div>
+
+  <!-- Модальное окно подтверждения -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modal-title">Подтверждение</h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-actions">
+        <button class="btn" id="modal-cancel" type="button">Отмена</button>
+        <button class="btn btn-primary" id="modal-ok" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </div>
 
   <div class="container">
     <header class="topbar">
@@ -922,7 +1089,7 @@
     </div>
   </div>
 
-  <!-- Sticky Bottom Timer -->
+  <!-- Закреплённый нижний таймер -->
   <div class="timer-bar" id="timer-bar" aria-live="polite">
     <div class="timer-inner" id="timer-inner">
       <div class="timer-progress" id="timer-progress" style="width: 100%;"></div>
@@ -947,8 +1114,71 @@
 
   <script>
     // =========================================================
-    // 1. DEFAULT PROGRAM DATA
+    // 1. НАУЧНО СБАЛАНСИРОВАННАЯ ПРОГРАММА НА 7 ДНЕЙ
     // =========================================================
+    const WEEKLY_MUSCLE_MAP = [
+      {
+        group: 'Широчайшие и верх спины',
+        days: 'Пн · Чт',
+        exercises: 'Подтягивания прямым хватом, разведение гантелей в наклоне'
+      },
+      {
+        group: 'Поясница',
+        days: 'Пн · Ср · Чт · Сб',
+        exercises: '«Лодочка» (гиперэкстензия на полу), румынская тяга на одной ноге'
+      },
+      {
+        group: 'Бицепс и предплечья',
+        days: 'Пн · Чт',
+        exercises: 'Подъём гантели «молот» одной рукой, подтягивания'
+      },
+      {
+        group: 'Грудь',
+        days: 'Вт · Пт',
+        exercises: 'Отжимания с ногами на возвышенности, отжимания уголком'
+      },
+      {
+        group: 'Передние дельты',
+        days: 'Вт · Пт',
+        exercises: 'Отжимания уголком, отжимания с ногами на возвышенности'
+      },
+      {
+        group: 'Средние дельты',
+        days: 'Вт · Пт',
+        exercises: 'Махи гантелью стоя в сторону одной рукой, отжимания уголком'
+      },
+      {
+        group: 'Задние дельты',
+        days: 'Пн · Чт',
+        exercises: 'Разведение гантелей в наклоне'
+      },
+      {
+        group: 'Трицепс',
+        days: 'Вт · Пт',
+        exercises: 'Разгибание руки с гантелью из-за головы, отжимания'
+      },
+      {
+        group: 'Квадрицепсы',
+        days: 'Ср · Сб',
+        exercises: 'Болгарские выпады с гантелью'
+      },
+      {
+        group: 'Бицепс бедра и ягодицы',
+        days: 'Ср · Сб',
+        exercises: 'Румынская тяга на одной ноге с опорой рукой, болгарские выпады'
+      },
+      {
+        group: 'Икры',
+        days: 'Ср · Сб',
+        exercises: 'Подъём на носок на одной ноге'
+      },
+      {
+        group: 'Прямая и косые мышцы пресса',
+        days: 'Ср · Сб',
+        exercises: 'Подъём ног в висе на турнике, боковая планка'
+      }
+    ];
+
     function createDefaultSchedule() {
       const pullEx = () => ([
         {
@@ -958,7 +1188,20 @@
           reps: '6–10 повт.',
           rest: 90,
           workTimer: 0,
-          tip: 'Прямой хват чуть шире плеч, сведи лопатки и тяни грудь к перекладине без рывков ногами. Плавно опускайся 2–3 сек. Если в 3–4 подходах получается меньше 6 — спокойно делай чистые повторения до лёгкого запаса и отдыхай полные 90–120 сек.'
+          primaryMuscles: ['Широчайшие', 'Большая круглая'],
+          secondaryMuscles: ['Ромбовидные', 'Бицепс', 'Предплечья'],
+          tip: 'Прямой хват чуть шире плеч, сведи лопатки и тяни грудь к перекладине без рывков ногами. Плавно опускайся 2–3 сек. Заканчивай с запасом 1–2 чистых повторения.'
+        },
+        {
+          id: 'pull_rear_delt',
+          name: 'Разведение гантелей в наклоне',
+          sets: 3,
+          reps: '12–15 на руку',
+          rest: 45,
+          workTimer: 0,
+          primaryMuscles: ['Задние дельты'],
+          secondaryMuscles: ['Средняя трапеция', 'Ромбовидные', 'Подостная'],
+          tip: 'Встань прямо и сделай наклон корпуса в тазобедренном суставе до угла 90° или чуть меньше, чтобы позвоночник был максимально близок к параллели с полом. Вес тела перенеси ближе к пяткам (не на носки) — так корпус устойчивее. Удерживай лопатки в среднем (нейтральном) положении: не своди их до упора и не проваливай вперёд, иначе нагрузку заберёт трапеция вместо задней дельты. Из вертикального положения руки делай отведение в плечевом суставе с небольшим разворотом всей руки в локтевом суставе (~10°, без прокручивания кисти). Удобные ориентиры: в нижней точке предплечье касается голени, либо упрись лбом в высокую опору/спинку стула, чтобы разгрузить поясницу и бёдра. С одной гантелью 5 кг делай поочерёдно на каждую руку (если есть пара — двумя сразу).'
         },
         {
           id: 'pull_hammer',
@@ -967,16 +1210,20 @@
           reps: '10–15 на руку',
           rest: 60,
           workTimer: 0,
-          tip: 'Нейтральный хват (ладонь смотрит к корпусу, большой палец вверх) — максимально комфортен для локтей без скручивания. Прижми локоть к боку, плавно подними гантель 5 кг к плечу без раскачки спиной и опусти за 2 секунды.'
+          primaryMuscles: ['Бицепс', 'Брахиалис'],
+          secondaryMuscles: ['Плечелучевая', 'Предплечья'],
+          tip: 'Нейтральный хват (ладонь к корпусу, большой палец вверх) — максимально комфортен для локтей без скручивания. Прижми локоть к боку, плавно подними гантель 5 кг к плечу без раскачки спиной и опусти за 2 секунды.'
         },
         {
-          id: 'pull_rear_delt',
-          name: 'Махи гантелью в наклоне одной рукой',
+          id: 'pull_superman',
+          name: '«Лодочка» (гиперэкстензия на полу)',
           sets: 3,
-          reps: '10–15 на руку',
+          reps: '12–15 повт.',
           rest: 45,
           workTimer: 0,
-          tip: 'Сядь на край стула или кровати, наклони корпус почти параллельно полу, обопрись свободной рукой о колено. С гантелью 5 кг держи локоть слегка согнутым и отводи руку в сторону до уровня плеча без рывка.'
+          primaryMuscles: ['Разгибатели спины (поясница)'],
+          secondaryMuscles: ['Ягодицы', 'Задняя поверхность бедра'],
+          tip: 'Ляг на живот, руки согнуты у головы или вытянуты вперёд. Плавно подними грудь и ноги от пола на выдохе, задержись на 1–2 секунды в верхней точке без резких рывков, спокойно опустись.'
         }
       ]);
 
@@ -988,7 +1235,9 @@
           reps: '10–15 повт.',
           rest: 75,
           workTimer: 0,
-          tip: 'Поставь носки на край кровати или прочного стула, кисти чуть шире плеч, корпус держи в одну ровную линию. Опускайся грудью почти до пола под контролем, затем мощно выжимайся вверх.'
+          primaryMuscles: ['Верх и середина груди'],
+          secondaryMuscles: ['Передние дельты', 'Трицепс', 'Кор'],
+          tip: 'Поставь носки на край кровати или стула, кисти чуть шире плеч, корпус держи в одну линию без прогиба поясницы. Опускайся грудью почти до пола под контролем, затем мощно выжимайся вверх.'
         },
         {
           id: 'push_pike',
@@ -997,16 +1246,31 @@
           reps: '8–12 повт.',
           rest: 75,
           workTimer: 0,
-          tip: 'Встань в упор лёжа и подшагни стопами ближе к ладоням, подняв таз высоко вверх (перевёрнутая буква V). Опускай макушку вперёд перед линией ладоней и выжимайся обратно вверх.'
+          primaryMuscles: ['Передние дельты', 'Средние дельты'],
+          secondaryMuscles: ['Трицепс', 'Верх груди'],
+          tip: 'Встань в упор лёжа и подшагни стопами ближе к ладоням, подняв таз высоко вверх (перевёрнутая V). Опускай макушку вперёд перед линией ладоней и выжимайся обратно вверх.'
         },
         {
           id: 'push_lateral',
-          name: 'Махи гантелью в сторону одной рукой',
+          name: 'Махи гантелью стоя в сторону одной рукой',
           sets: 3,
           reps: '12–18 на руку',
           rest: 45,
           workTimer: 0,
-          tip: 'Встань прямо, слегка наклони корпус в рабочую сторону или придерживайся свободной рукой за дверной косяк. Поднимай гантель 5 кг через сторону до параллели с полом, ведя движение локтем.'
+          primaryMuscles: ['Средние (боковые) дельты'],
+          secondaryMuscles: ['Верхняя трапеция'],
+          tip: 'Встань прямо, свободной рукой можно придержаться за дверной косяк, поднимай гантель 5 кг чуть вперёд от линии корпуса (в плоскости лопатки ~20–30°) до параллели с полом, ведя движение локтем без раскачки.'
+        },
+        {
+          id: 'push_triceps',
+          name: 'Разгибание руки с гантелью из-за головы',
+          sets: 3,
+          reps: '10–15 на руку',
+          rest: 45,
+          workTimer: 0,
+          primaryMuscles: ['Трицепс (длинная головка)'],
+          secondaryMuscles: ['Локтевая мышца'],
+          tip: 'Стоя или сидя подними руку с гантелью 5 кг вверх, локоть смотрит строго в потолок и зафиксирован (можно слегка придерживать плечо свободной рукой). Плавно опусти гантель за голову и полностью разогни руку вверх.'
         }
       ]);
 
@@ -1018,16 +1282,31 @@
           reps: '10–14 на ногу',
           rest: 60,
           workTimer: 0,
-          tip: 'Положи подъём задней стопы на диван или стул, держи гантель у груди или в руке, противоположной опорной ноге. Опускайся до параллели бедра с полом, колено по линии носка.'
+          primaryMuscles: ['Квадрицепсы', 'Ягодицы'],
+          secondaryMuscles: ['Приводящие бедра', 'Кор'],
+          tip: 'Положи подъём задней стопы на диван или стул, держи гантель у груди или в руке, противоположной опорной ноге. Опускайся до параллели бедра с полом, колено двигается по линии носка.'
         },
         {
-          id: 'legs_bridge',
-          name: 'Ягодичный мостик на одной ноге',
+          id: 'legs_rdl',
+          name: 'Румынская тяга на одной ноге с опорой рукой',
           sets: 3,
-          reps: '12–16 на ногу',
+          reps: '10–14 на ногу',
+          rest: 60,
+          workTimer: 0,
+          primaryMuscles: ['Бицепс бедра', 'Ягодицы'],
+          secondaryMuscles: ['Поясница', 'Кор'],
+          tip: 'Стой на рабочей ноге (колено чуть согнуто), свободной рукой слегка придерживайся за стену или спинку стула для баланса, гантель 5 кг в противоположной руке. Отводи таз строго назад с ровной спиной, опуская гантель вдоль голени до чёткого растяжения задней поверхности бедра, затем сожми ягодицу и выпрямись.'
+        },
+        {
+          id: 'legs_calf',
+          name: 'Подъём на носок на одной ноге',
+          sets: 3,
+          reps: '15–20 на ногу',
           rest: 45,
           workTimer: 0,
-          tip: 'Ляг на спину, одну ногу согни с опорой на пятку, вторую вытяни вверх, гантель положи на таз и придерживай рукой. Толкай таз вверх до прямой линии от плеч до колена.'
+          primaryMuscles: ['Икроножная', 'Камбаловидная'],
+          secondaryMuscles: ['Мышцы стопы'],
+          tip: 'Встань передней частью стопы на порожек, толстую книгу или ступеньку, придерживайся рукой за стену, гантель 5 кг можно держать в рабочей руке. Плавно опусти пятку максимально вниз для растяжения, затем мощно поднимись на носок с паузой 1 сек наверху.'
         },
         {
           id: 'legs_hanging',
@@ -1036,7 +1315,20 @@
           reps: '10–15 повт.',
           rest: 60,
           workTimer: 0,
-          tip: 'Повисни на турнике, напряги плечи и подкрути таз вперёд, чтобы не раскачиваться. Поднимай прямые или слегка согнутые ноги выше параллели с полом на выдохе и медленно опускай.'
+          primaryMuscles: ['Прямая мышца живота (пресс)'],
+          secondaryMuscles: ['Сгибатели бедра', 'Хват'],
+          tip: 'Повисни на турнике, напряги плечи и подкрути таз вперёд, чтобы не раскачиваться. Поднимай прямые или согнутые в коленях ноги выше параллели с полом на выдохе и медленно опускай.'
+        },
+        {
+          id: 'legs_sideplank',
+          name: 'Боковая планка',
+          sets: 2,
+          reps: '25–35 сек на сторону',
+          rest: 30,
+          workTimer: 30,
+          primaryMuscles: ['Косые мышцы живота', 'Поперечная мышца'],
+          secondaryMuscles: ['Средняя ягодичная', 'Стабилизаторы плеча'],
+          tip: 'Упрись в пол предплечьем (локоть строго под плечом) и внешним краем стопы. Вытяни тело в ровную прямую линию без провала таза вниз, дыши ровно. Используй оранжевый таймер «Подход 30 с».'
         }
       ]);
 
@@ -1048,6 +1340,8 @@
           reps: '5 мин',
           rest: 30,
           workTimer: 300,
+          primaryMuscles: ['Суставы и мобильность'],
+          secondaryMuscles: ['Плечевой пояс', 'Таз', 'Позвоночник'],
           tip: 'Плавные круговые движения шеей, плечами, локтями, грудным отделом, тазом, коленями и голеностопом в спокойном темпе без боли.'
         },
         {
@@ -1057,7 +1351,9 @@
           reps: '20–30 сек',
           rest: 45,
           workTimer: 30,
-          tip: 'Расслабленный пассивный вис на перекладине для разгрузки позвоночника, растяжки плеч и широчайших мышц. Используй кнопку «Подход 30 с» прямо на карточке.'
+          primaryMuscles: ['Широчайшие', 'Хват (предплечья)'],
+          secondaryMuscles: ['Плечевой пояс', 'Позвоночник'],
+          tip: 'Расслабленный пассивный вис на перекладине для мягкой разгрузки позвоночника и растяжения плеч и широчайших. Запускай таймер «Подход 30 с».'
         },
         {
           id: 'rec_stretch',
@@ -1066,51 +1362,53 @@
           reps: '8–10 мин',
           rest: 0,
           workTimer: 480,
-          tip: 'Растяжка грудных мышц, спины, квадрицепсов, задней поверхности бёдер и ягодиц по 30–45 сек в каждом положении с ровным глубоким дыханием.'
+          primaryMuscles: ['Гибкость всего тела'],
+          secondaryMuscles: ['Грудь', 'Спина', 'Бёдра'],
+          tip: 'Растяжка грудных, спины, квадрицепсов, задней поверхности бёдер и ягодиц по 30–45 сек в каждом положении с ровным глубоким дыханием.'
         }
       ]);
 
       return [
         {
           id: 'mon', short: 'Пн', full: 'Понедельник', tag: 'Тяга',
-          title: 'Тяга: спина и руки', duration: '22–25 мин',
+          title: 'Тяга: спина, задние дельты и руки', duration: '25 мин',
           warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
-          cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
+          cooldown: '2 мин · Спокойный вис 20–30 сек и спокойная растяжка спины и рук.',
           exercises: pullEx()
         },
         {
           id: 'tue', short: 'Вт', full: 'Вторник', tag: 'Жим',
-          title: 'Жим: грудь и плечи', duration: '20–25 мин',
+          title: 'Жим: грудь, плечи и трицепс', duration: '25 мин',
           warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
           cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
           exercises: pushEx()
         },
         {
           id: 'wed', short: 'Ср', full: 'Среда', tag: 'Ноги',
-          title: 'Ноги и пресс', duration: '20–25 мин',
+          title: 'Ноги и пресс', duration: '25 мин',
           warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
-          cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
+          cooldown: '2 мин · Растяжка квадрицепсов, задней поверхности бёдер и икр по 30 сек на сторону.',
           exercises: legsEx()
         },
         {
           id: 'thu', short: 'Чт', full: 'Четверг', tag: 'Тяга',
-          title: 'Тяга: спина и руки', duration: '22–25 мин',
+          title: 'Тяга: спина, задние дельты и руки', duration: '25 мин',
           warmup: '3 мин · Вращения плечами, локтями, кистями, лёгкий вис 20 сек и 2–3 разминочных подтягивания.',
-          cooldown: '2 мин · Спокойный вис 20–30 сек и растяжка широчайших и бицепсов.',
+          cooldown: '2 мин · Спокойный вис 20–30 сек и спокойная растяжка спины и рук.',
           exercises: pullEx()
         },
         {
           id: 'fri', short: 'Пт', full: 'Пятница', tag: 'Жим',
-          title: 'Жим: грудь и плечи', duration: '20–25 мин',
+          title: 'Жим: грудь, плечи и трицепс', duration: '25 мин',
           warmup: '3 мин · Разминка плечевых и лучезапястных суставов, 10–15 махов руками, 5 спокойных отжиманий.',
           cooldown: '2 мин · Растяжка грудных мышц в дверном проёме по 30 сек на сторону и расслабление плеч.',
           exercises: pushEx()
         },
         {
           id: 'sat', short: 'Сб', full: 'Суббота', tag: 'Ноги',
-          title: 'Ноги и пресс', duration: '20–25 мин',
+          title: 'Ноги и пресс', duration: '25 мин',
           warmup: '3 мин · Вращения тазом, коленями и стопами, 10–15 лёгких приседаний и по 5 выпадов на ногу.',
-          cooldown: '2 мин · Растяжка бёдер и ягодиц по 30 сек на каждую сторону.',
+          cooldown: '2 мин · Растяжка квадрицепсов, задней поверхности бёдер и икр по 30 сек на сторону.',
           exercises: legsEx()
         },
         {
@@ -1124,10 +1422,10 @@
     }
 
     // =========================================================
-    // 2. STATE MANAGEMENT & MIGRATION
+    // 2. СОСТОЯНИЕ И МИГРАЦИЯ LOCALSTORAGE (v6)
     // =========================================================
-    const STORAGE_KEY = 'workout_tracker_state_v4';
-    const OLD_KEYS = ['workout_tracker_state_v3', 'workout_tracker_state_v2'];
+    const STORAGE_KEY = 'workout_tracker_state_v6';
+    const OLD_KEYS = ['workout_tracker_state_v5', 'workout_tracker_state_v4', 'workout_tracker_state_v3', 'workout_tracker_state_v2'];
 
     function getTodayIndex() {
       const d = new Date().getDay();
@@ -1136,15 +1434,7 @@
 
     function getLocalDateStr(dateObj) {
       const d = dateObj || new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    function formatTimeHHMM(ts) {
-      const d = new Date(ts);
-      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function loadState() {
@@ -1158,7 +1448,6 @@
         view: 'day',
         selectedDay: getTodayIndex()
       };
-
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -1168,7 +1457,7 @@
             history: Array.isArray(parsed.history) ? parsed.history : []
           });
         }
-        // Migrate seamlessly from earlier versions (v3 or v2)
+        // Аккуратная миграция отметок, истории, темы, звука и настроек из предыдущих версий с применением нового расписания
         for (let i = 0; i < OLD_KEYS.length; i++) {
           const oldRaw = localStorage.getItem(OLD_KEYS[i]);
           if (oldRaw) {
@@ -1189,17 +1478,13 @@
 
     let state = loadState();
     let editMode = false;
-
-    // Calendar UI view state
-    const _nowInit = new Date();
-    let calYear = _nowInit.getFullYear();
-    let calMonth = _nowInit.getMonth(); // 0..11
-    let calSelectedDate = getLocalDateStr(_nowInit);
+    const _initNow = new Date();
+    let calYear = _initNow.getFullYear();
+    let calMonth = _initNow.getMonth();
+    let calSelectedDate = getLocalDateStr(_initNow);
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function showToast(msg) {
@@ -1210,8 +1495,28 @@
       el._t = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
+    // Кастомное модальное окно подтверждения (без confirm/alert)
+    let modalOnConfirm = null;
+    const confirmModal = document.getElementById('confirm-modal');
+    function askConfirm(title, desc, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      modalOnConfirm = onConfirm;
+      confirmModal.classList.add('open');
+    }
+    function closeConfirm() {
+      confirmModal.classList.remove('open');
+      modalOnConfirm = null;
+    }
+    document.getElementById('modal-cancel').addEventListener('click', closeConfirm);
+    document.getElementById('modal-ok').addEventListener('click', () => {
+      if (typeof modalOnConfirm === 'function') modalOnConfirm();
+      closeConfirm();
+    });
+    confirmModal.addEventListener('click', (e) => { if (e.target === confirmModal) closeConfirm(); });
+
     // =========================================================
-    // 3. ICONS, THEME, SOUND, WAKE LOCK
+    // 3. ИКОНКИ, ТЕМА, ЗВУК, WAKE LOCK
     // =========================================================
     const ICONS = {
       sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
@@ -1240,28 +1545,21 @@
       btn.classList.toggle('muted', !state.sound);
     }
 
-    // Wake Lock API
     let wakeLockSentinel = null;
     async function syncWakeLock() {
       const btn = document.getElementById('wakelock-toggle');
-      const supported = 'wakeLock' in navigator;
       btn.innerHTML = state.wakeLockPref ? ICONS.screenOn : ICONS.screenOff;
       btn.classList.toggle('active-lock', state.wakeLockPref && Boolean(wakeLockSentinel));
       btn.classList.toggle('muted', !state.wakeLockPref);
-      btn.title = state.wakeLockPref
-        ? (wakeLockSentinel ? 'Экран не гаснет (активно)' : 'Не выключать экран (вкл.)')
-        : 'Автовыключение экрана (обычное)';
 
-      if (!supported) return;
-
+      if (!('wakeLock' in navigator)) return;
       if (state.wakeLockPref && document.visibilityState === 'visible') {
         if (!wakeLockSentinel) {
           try {
             wakeLockSentinel = await navigator.wakeLock.request('screen');
             wakeLockSentinel.addEventListener('release', () => {
               wakeLockSentinel = null;
-              const b = document.getElementById('wakelock-toggle');
-              if (b) b.classList.remove('active-lock');
+              btn.classList.remove('active-lock');
             });
             btn.classList.add('active-lock');
           } catch (e) {}
@@ -1274,17 +1572,12 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && state.wakeLockPref) {
-        syncWakeLock();
-      }
+      if (document.visibilityState === 'visible' && state.wakeLockPref) syncWakeLock();
     });
 
-    // Web Audio Double Beep + Vibration
     let audioCtx = null;
     function playSignal(freq) {
-      if (navigator.vibrate) {
-        try { navigator.vibrate([180, 90, 180]); } catch (e) {}
-      }
+      if (navigator.vibrate) { try { navigator.vibrate([180, 90, 180]); } catch (e) {} }
       if (!state.sound) return;
       try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -1310,22 +1603,16 @@
 
     function formatMMSS(totalSec) {
       const s = Math.max(0, Math.ceil(totalSec));
-      const m = Math.floor(s / 60);
-      const sec = s % 60;
-      return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
     // =========================================================
-    // 4. WORKOUT STOPWATCH & DUAL-MODE TIMER
+    // 4. СЕКУНДОМЕР И ДВУХРЕЖИМНЫЙ ТАЙМЕР (ОТДЫХ + ПОДХОД)
     // =========================================================
-    let swRunning = false;
-    let swAccumulatedMs = 0;
-    let swStartedAt = null;
-    let swInterval = null;
+    let swRunning = false, swAccumulatedMs = 0, swStartedAt = null, swInterval = null;
 
     function getStopwatchSeconds() {
-      const ms = swAccumulatedMs + (swRunning && swStartedAt ? Date.now() - swStartedAt : 0);
-      return Math.floor(ms / 1000);
+      return Math.floor((swAccumulatedMs + (swRunning && swStartedAt ? Date.now() - swStartedAt : 0)) / 1000);
     }
 
     function updateStopwatchDisplay() {
@@ -1336,13 +1623,10 @@
     function toggleStopwatch() {
       if (swRunning) {
         swAccumulatedMs += Date.now() - swStartedAt;
-        swRunning = false;
-        swStartedAt = null;
-        clearInterval(swInterval);
-        swInterval = null;
+        swRunning = false; swStartedAt = null;
+        clearInterval(swInterval); swInterval = null;
       } else {
-        swRunning = true;
-        swStartedAt = Date.now();
+        swRunning = true; swStartedAt = Date.now();
         swInterval = setInterval(updateStopwatchDisplay, 250);
         if (state.wakeLockPref) syncWakeLock();
       }
@@ -1350,24 +1634,14 @@
     }
 
     function resetStopwatch() {
-      swRunning = false;
-      swAccumulatedMs = 0;
-      swStartedAt = null;
-      clearInterval(swInterval);
-      swInterval = null;
+      swRunning = false; swAccumulatedMs = 0; swStartedAt = null;
+      clearInterval(swInterval); swInterval = null;
       updateStopwatchDisplay();
       render();
     }
 
-    // Dual-mode Countdown Timer (rest | work)
-    let timerVisible = false;
-    let timerRunning = false;
-    let timerMode = 'rest';
-    let timerTotalSec = 60;
-    let timerRemainingMs = 60000;
-    let timerEndAt = null;
-    let timerLabel = 'Отдых';
-    let timerInterval = null;
+    let timerVisible = false, timerRunning = false, timerMode = 'rest';
+    let timerTotalSec = 60, timerRemainingMs = 60000, timerEndAt = null, timerLabel = 'Отдых', timerInterval = null;
 
     function startCountdown(seconds, label, mode) {
       if (!seconds || seconds <= 0) return;
@@ -1388,10 +1662,8 @@
       if (!timerRunning) return;
       const left = timerEndAt - Date.now();
       if (left <= 0) {
-        timerRemainingMs = 0;
-        timerRunning = false;
-        clearInterval(timerInterval);
-        timerInterval = null;
+        timerRemainingMs = 0; timerRunning = false;
+        clearInterval(timerInterval); timerInterval = null;
         playSignal(timerMode === 'work' ? 1046 : 880);
         updateTimerUI();
         return;
@@ -1412,64 +1684,46 @@
 
     function toggleCountdownPause() {
       if (!timerVisible) return;
-      if (timerRemainingMs <= 0) {
-        startCountdown(timerTotalSec, timerLabel, timerMode);
-        return;
-      }
+      if (timerRemainingMs <= 0) { startCountdown(timerTotalSec, timerLabel, timerMode); return; }
       if (timerRunning) {
         timerRemainingMs = Math.max(0, timerEndAt - Date.now());
-        timerRunning = false;
-        clearInterval(timerInterval);
-        timerInterval = null;
+        timerRunning = false; clearInterval(timerInterval); timerInterval = null;
       } else {
-        timerRunning = true;
-        timerEndAt = Date.now() + timerRemainingMs;
+        timerRunning = true; timerEndAt = Date.now() + timerRemainingMs;
         timerInterval = setInterval(tickCountdown, 150);
       }
       updateTimerUI();
     }
 
     function closeCountdown() {
-      timerVisible = false;
-      timerRunning = false;
-      clearInterval(timerInterval);
-      timerInterval = null;
+      timerVisible = false; timerRunning = false;
+      clearInterval(timerInterval); timerInterval = null;
       updateTimerUI();
     }
 
     function updateTimerUI() {
       const bar = document.getElementById('timer-bar');
       const inner = document.getElementById('timer-inner');
-      const clock = document.getElementById('timer-clock');
-      const label = document.getElementById('timer-label');
-      const prog = document.getElementById('timer-progress');
-      const pauseBtn = document.getElementById('timer-pause');
-
       bar.classList.toggle('visible', timerVisible);
       if (!timerVisible) return;
 
       inner.classList.toggle('mode-work', timerMode === 'work');
       const secLeft = Math.ceil(timerRemainingMs / 1000);
-      clock.textContent = secLeft === 0 ? 'Готово' : formatMMSS(secLeft);
-      const prefix = timerMode === 'work' ? 'Таймер подхода' : 'Отдых';
-      label.textContent = prefix + ' · ' + timerLabel;
+      document.getElementById('timer-clock').textContent = secLeft === 0 ? 'Готово' : formatMMSS(secLeft);
+      document.getElementById('timer-label').textContent = (timerMode === 'work' ? 'Таймер подхода' : 'Отдых') + ' · ' + timerLabel;
       const pct = timerTotalSec > 0 ? Math.max(0, Math.min(100, (timerRemainingMs / (timerTotalSec * 1000)) * 100)) : 0;
-      prog.style.width = pct + '%';
-
-      if (secLeft === 0) pauseBtn.textContent = 'Повтор';
-      else pauseBtn.textContent = timerRunning ? 'Пауза' : 'Старт';
+      document.getElementById('timer-progress').style.width = pct + '%';
+      document.getElementById('timer-pause').textContent = secLeft === 0 ? 'Повтор' : (timerRunning ? 'Пауза' : 'Старт');
     }
 
     // =========================================================
-    // 5. PROGRESS & HISTORY LOGIC (NO RESET ON SAVE!)
+    // 5. ПРОГРЕСС, ИСТОРИЯ И РЕЗЕРВНАЯ КОПИЯ
     // =========================================================
     function getDayTaskKeys(day) {
       const keys = [];
       if (day.warmup) keys.push(`${day.id}:warmup`);
       day.exercises.forEach((ex) => {
-        for (let i = 1; i <= ex.sets; i++) {
-          keys.push(`${day.id}:${ex.id}:${i}`);
-        }
+        for (let i = 1; i <= ex.sets; i++) keys.push(`${day.id}:${ex.id}:${i}`);
       });
       if (day.cooldown) keys.push(`${day.id}:cooldown`);
       return keys;
@@ -1481,44 +1735,31 @@
       return { done, total: keys.length, pct: keys.length ? Math.round((done / keys.length) * 100) : 0 };
     }
 
-    function findTodayEntryForDay(dayId) {
-      const todayStr = getLocalDateStr(new Date());
-      return state.history.find((h) => h.date === todayStr && h.dayId === dayId) || null;
-    }
-
     function computeStreak() {
       const uniqueDates = new Set(state.history.map((h) => h.date));
       if (uniqueDates.size === 0) return 0;
       let streak = 0;
       const cur = new Date();
-      if (!uniqueDates.has(getLocalDateStr(cur))) {
-        cur.setDate(cur.getDate() - 1);
-      }
-      while (uniqueDates.has(getLocalDateStr(cur))) {
-        streak++;
-        cur.setDate(cur.getDate() - 1);
-      }
+      if (!uniqueDates.has(getLocalDateStr(cur))) cur.setDate(cur.getDate() - 1);
+      while (uniqueDates.has(getLocalDateStr(cur))) { streak++; cur.setDate(cur.getDate() - 1); }
       return streak;
     }
 
-    function saveDayToHistory(day) {
+    function finishAndSaveDay(day) {
       const st = getDayStats(day);
-      if (st.done === 0) {
-        showToast('Сначала отметь хотя бы один подход');
-        return;
-      }
+      if (st.done === 0) { showToast('Сначала отметь хотя бы один подход'); return; }
 
       const todayStr = getLocalDateStr(new Date());
       const exSummary = day.exercises.map((ex) => {
-        let doneSets = 0;
+        let doneCount = 0;
         for (let i = 1; i <= ex.sets; i++) {
-          if (state.checked[`${day.id}:${ex.id}:${i}`]) doneSets++;
+          if (state.checked[`${day.id}:${ex.id}:${i}`]) doneCount++;
         }
-        return { id: ex.id, name: ex.name, doneSets, totalSets: ex.sets, reps: ex.reps };
+        return { id: ex.id, name: ex.name, doneSets: doneCount, totalSets: ex.sets, reps: ex.reps };
       }).filter((e) => e.doneSets > 0);
 
-      const existingIdx = state.history.findIndex((h) => h.date === todayStr && h.dayId === day.id);
       const swSec = getStopwatchSeconds();
+      const existingIdx = state.history.findIndex((h) => h.date === todayStr && h.dayId === day.id);
 
       if (existingIdx !== -1) {
         const prev = state.history[existingIdx];
@@ -1532,9 +1773,9 @@
         });
         saveState();
         render();
-        showToast('Запись в истории обновлена');
+        showToast('Запись за сегодня обновлена');
       } else {
-        const entry = {
+        state.history.unshift({
           id: 'h_' + Date.now(),
           date: todayStr,
           timestamp: Date.now(),
@@ -1544,22 +1785,18 @@
           completedSets: st.done,
           totalSets: st.total,
           exercises: exSummary
-        };
-        state.history.unshift(entry);
+        });
         saveState();
         render();
         showToast('Тренировка сохранена в историю');
       }
-      // NOTE: Checkmarks and weekly progress stay intact!
     }
 
     function toggleKey(key, restSec, exName) {
       const next = !state.checked[key];
       if (next) {
         state.checked[key] = true;
-        if (restSec && restSec > 0) {
-          startCountdown(restSec, exName, 'rest');
-        }
+        if (restSec && restSec > 0) startCountdown(restSec, exName, 'rest');
       } else {
         delete state.checked[key];
       }
@@ -1568,37 +1805,25 @@
     }
 
     function resetDay(day) {
-      getDayTaskKeys(day).forEach((k) => delete state.checked[k]);
-      saveState();
-      render();
+      getDayTaskKeys(day).forEach((k) => { delete state.checked[k]; });
+      saveState(); render();
       showToast('Отметки дня сброшены');
     }
 
     function resetWeek() {
-      if (!confirm('Сбросить текущие отметки за всю неделю? (История сохранится)')) return;
-      state.checked = {};
-      saveState();
-      render();
-      showToast('Неделя сброшена');
+      askConfirm('Сбросить текущую неделю?', 'Все текущие отметки подходов будут очищены. Сохранённая история останется на месте.', () => {
+        state.checked = {};
+        saveState(); render();
+        showToast('Неделя сброшена');
+      });
     }
 
-    // =========================================================
-    // 6. BACKUP EXPORT / IMPORT
-    // =========================================================
     function exportBackup() {
-      const payload = {
-        version: 4,
-        exportedAt: new Date().toISOString(),
-        data: state
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ version: 5, exportedAt: new Date().toISOString(), data: state }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `workout-backup-${getLocalDateStr(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = `workout-backup-${getLocalDateStr(new Date())}.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('Резервная копия скачана');
     }
@@ -1610,59 +1835,36 @@
         try {
           const parsed = JSON.parse(reader.result);
           const imported = parsed.data || parsed;
-          if (!imported || !Array.isArray(imported.schedule) || imported.schedule.length !== 7) {
-            throw new Error('Неверный формат файла');
-          }
-          if (!confirm('Заменить текущие данные и историю данными из резервной копии?')) return;
-          state = Object.assign(state, imported);
-          saveState();
-          applyTheme();
-          applySoundIcon();
-          syncWakeLock();
-          render();
-          showToast('Данные восстановлены из копии');
+          if (!imported || !Array.isArray(imported.schedule) || imported.schedule.length !== 7) throw new Error('bad');
+          askConfirm('Восстановить данные?', 'Текущая программа и история будут заменены данными из файла копии.', () => {
+            state = Object.assign(state, imported);
+            saveState(); applyTheme(); applySoundIcon(); syncWakeLock(); render();
+            showToast('Данные восстановлены из копии');
+          });
         } catch (err) {
-          alert('Не удалось загрузить файл резервной копии. Проверь, что это файл .json из этого приложения.');
+          showToast('Ошибка: нужен файл .json из этого приложения');
         }
       };
       reader.readAsText(file);
     }
 
     // =========================================================
-    // 7. RENDERERS
+    // 6. ОТРИСОВКА ИНТЕРФЕЙСА
     // =========================================================
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    const MONTHS_NOM = [
-      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
-      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
-    ];
-    const MONTHS_GEN = [
-      'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-      'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-    ];
-
-    function formatRuDate(iso) {
-      if (!iso) return '';
-      const parts = iso.split('-');
-      const y = Number(parts[0]);
-      const m = Number(parts[1]) - 1;
-      const d = Number(parts[2]);
-      return `${d} ${MONTHS_GEN[m] || ''} ${y}`;
+    function parseMusclesInput(str) {
+      return String(str || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
     }
 
     function renderDayStrip() {
       const strip = document.getElementById('day-strip');
-      if (state.view !== 'day') {
-        strip.style.display = 'none';
-        return;
-      }
+      if (state.view !== 'day') { strip.style.display = 'none'; return; }
       strip.style.display = 'grid';
       strip.innerHTML = state.schedule.map((day, idx) => {
         const st = getDayStats(day);
@@ -1682,41 +1884,30 @@
       strip.querySelectorAll('.day-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.selectedDay = Number(btn.dataset.day);
-          editMode = false;
-          saveState();
-          render();
+          editMode = false; saveState(); render();
         });
       });
     }
 
     function renderEditDayView(day) {
       const container = document.getElementById('app-content');
-
       let html = `
         <div class="edit-banner">
           <span><strong>Режим редактирования:</strong> ${escapeHtml(day.full)}</span>
           <button class="btn btn-sm btn-primary" id="done-edit-btn">Готово</button>
         </div>
-
         <section class="card">
           <div class="edit-grid">
-            <div class="field full">
-              <label>Название дня</label>
-              <input type="text" id="ed-day-title" value="${escapeHtml(day.title)}" />
-            </div>
-            <div class="field">
-              <label>Короткий тег (на кнопке)</label>
-              <input type="text" id="ed-day-tag" value="${escapeHtml(day.tag)}" />
-            </div>
-            <div class="field">
-              <label>Ориентир по времени</label>
-              <input type="text" id="ed-day-dur" value="${escapeHtml(day.duration)}" />
-            </div>
+            <div class="field full"><label>Название дня</label><input type="text" id="ed-day-title" value="${escapeHtml(day.title)}" /></div>
+            <div class="field"><label>Короткий тег</label><input type="text" id="ed-day-tag" value="${escapeHtml(day.tag)}" /></div>
+            <div class="field"><label>Ориентир по времени</label><input type="text" id="ed-day-dur" value="${escapeHtml(day.duration)}" /></div>
           </div>
         </section>
       `;
 
       day.exercises.forEach((ex, idx) => {
+        const primStr = Array.isArray(ex.primaryMuscles) ? ex.primaryMuscles.join(', ') : '';
+        const secStr = Array.isArray(ex.secondaryMuscles) ? ex.secondaryMuscles.join(', ') : '';
         html += `
           <article class="card" data-edit-ex="${idx}">
             <div class="edit-card-bar">
@@ -1728,30 +1919,14 @@
               </div>
             </div>
             <div class="edit-grid">
-              <div class="field full">
-                <label>Название</label>
-                <input type="text" data-ef="name" value="${escapeHtml(ex.name)}" />
-              </div>
-              <div class="field">
-                <label>Подходов</label>
-                <input type="number" min="1" max="12" data-ef="sets" value="${ex.sets}" />
-              </div>
-              <div class="field">
-                <label>Цель (повторения или время)</label>
-                <input type="text" data-ef="reps" value="${escapeHtml(ex.reps)}" />
-              </div>
-              <div class="field">
-                <label>Отдых (сек, 0 = без таймера)</label>
-                <input type="number" min="0" max="600" data-ef="rest" value="${ex.rest}" />
-              </div>
-              <div class="field">
-                <label>Таймер подхода (сек, для виса/планки)</label>
-                <input type="number" min="0" max="1800" data-ef="workTimer" value="${ex.workTimer || 0}" />
-              </div>
-              <div class="field full">
-                <label>Подсказка по технике</label>
-                <textarea data-ef="tip">${escapeHtml(ex.tip)}</textarea>
-              </div>
+              <div class="field full"><label>Название</label><input type="text" data-ef="name" value="${escapeHtml(ex.name)}" /></div>
+              <div class="field"><label>Подходов</label><input type="number" min="1" max="12" data-ef="sets" value="${ex.sets}" /></div>
+              <div class="field"><label>Цель (повторения или время)</label><input type="text" data-ef="reps" value="${escapeHtml(ex.reps)}" /></div>
+              <div class="field"><label>Отдых (сек, 0 = нет)</label><input type="number" min="0" max="600" data-ef="rest" value="${ex.rest}" /></div>
+              <div class="field"><label>Таймер подхода (сек)</label><input type="number" min="0" max="1800" data-ef="workTimer" value="${ex.workTimer || 0}" /></div>
+              <div class="field full"><label>Основные мышцы (через запятую)</label><input type="text" data-ef="primaryMuscles" value="${escapeHtml(primStr)}" /></div>
+              <div class="field full"><label>Вспомогательные мышцы (через запятую)</label><input type="text" data-ef="secondaryMuscles" value="${escapeHtml(secStr)}" /></div>
+              <div class="field full"><label>Подсказка по технике</label><textarea data-ef="tip">${escapeHtml(ex.tip)}</textarea></div>
             </div>
           </article>
         `;
@@ -1763,29 +1938,22 @@
           <button class="btn btn-danger" id="restore-default-btn">Сбросить программу к исходной</button>
         </div>
       `;
-
       container.innerHTML = html;
 
       document.getElementById('ed-day-title').addEventListener('input', (e) => { day.title = e.target.value; saveState(); });
       document.getElementById('ed-day-tag').addEventListener('input', (e) => { day.tag = e.target.value; saveState(); renderDayStrip(); });
       document.getElementById('ed-day-dur').addEventListener('input', (e) => { day.duration = e.target.value; saveState(); });
-
-      document.getElementById('done-edit-btn').addEventListener('click', () => {
-        editMode = false;
-        saveState();
-        render();
-        showToast('Изменения сохранены');
-      });
+      document.getElementById('done-edit-btn').addEventListener('click', () => { editMode = false; saveState(); render(); showToast('Изменения сохранены'); });
 
       container.querySelectorAll('[data-edit-ex]').forEach((card) => {
-        const idx = Number(card.dataset.editEx);
-        const ex = day.exercises[idx];
+        const ex = day.exercises[Number(card.dataset.editEx)];
         card.querySelectorAll('[data-ef]').forEach((inp) => {
           inp.addEventListener('input', () => {
             const f = inp.dataset.ef;
             if (f === 'sets' || f === 'rest' || f === 'workTimer') {
-              ex[f] = Math.max(0, Number(inp.value) || 0);
-              if (f === 'sets' && ex[f] < 1) ex[f] = 1;
+              ex[f] = Math.max(f === 'sets' ? 1 : 0, Number(inp.value) || 0);
+            } else if (f === 'primaryMuscles' || f === 'secondaryMuscles') {
+              ex[f] = parseMusclesInput(inp.value);
             } else {
               ex[f] = inp.value;
             }
@@ -1794,36 +1962,17 @@
         });
       });
 
-      container.querySelectorAll('[data-move-up]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.moveUp);
-          if (i > 0) {
-            [day.exercises[i - 1], day.exercises[i]] = [day.exercises[i], day.exercises[i - 1]];
-            saveState();
-            render();
-          }
-        });
-      });
-
-      container.querySelectorAll('[data-move-down]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.moveDown);
-          if (i < day.exercises.length - 1) {
-            [day.exercises[i + 1], day.exercises[i]] = [day.exercises[i], day.exercises[i + 1]];
-            saveState();
-            render();
-          }
-        });
-      });
-
-      container.querySelectorAll('[data-del-ex]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.delEx);
-          day.exercises.splice(i, 1);
-          saveState();
-          render();
-        });
-      });
+      container.querySelectorAll('[data-move-up]').forEach((btn) => btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.moveUp);
+        if (i > 0) { [day.exercises[i - 1], day.exercises[i]] = [day.exercises[i], day.exercises[i - 1]]; saveState(); render(); }
+      }));
+      container.querySelectorAll('[data-move-down]').forEach((btn) => btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.moveDown);
+        if (i < day.exercises.length - 1) { [day.exercises[i + 1], day.exercises[i]] = [day.exercises[i], day.exercises[i + 1]]; saveState(); render(); }
+      }));
+      container.querySelectorAll('[data-del-ex]').forEach((btn) => btn.addEventListener('click', () => {
+        day.exercises.splice(Number(btn.dataset.delEx), 1); saveState(); render();
+      }));
 
       document.getElementById('add-ex-btn').addEventListener('click', () => {
         day.exercises.push({
@@ -1833,31 +1982,46 @@
           reps: '10–12 повт.',
           rest: 60,
           workTimer: 0,
+          primaryMuscles: ['Основная группа'],
+          secondaryMuscles: ['Вспомогательная группа'],
           tip: 'Выполняй плавно и под контролем.'
         });
-        saveState();
-        render();
+        saveState(); render();
       });
 
       document.getElementById('restore-default-btn').addEventListener('click', () => {
-        if (!confirm('Вернуть исходную программу на все 7 дней? История тренировок сохранится.')) return;
-        state.schedule = createDefaultSchedule();
-        saveState();
-        editMode = false;
-        render();
-        showToast('Программа восстановлена');
+        askConfirm('Сбросить программу?', 'Вернуть исходную программу на все 7 дней? История тренировок сохранится.', () => {
+          state.schedule = createDefaultSchedule(); saveState(); editMode = false; render(); showToast('Программа восстановлена');
+        });
       });
+    }
+
+    function renderMusclesPanel(ex) {
+      const prim = Array.isArray(ex.primaryMuscles) ? ex.primaryMuscles : [];
+      const sec = Array.isArray(ex.secondaryMuscles) ? ex.secondaryMuscles : [];
+      if (prim.length === 0 && sec.length === 0) return '';
+
+      const primHtml = prim.length > 0
+        ? `<div class="muscle-row"><span class="muscle-row-label">Основные:</span>${prim.map((m) => `<span class="muscle-pill primary">${escapeHtml(m)}</span>`).join('')}</div>`
+        : '';
+      const secHtml = sec.length > 0
+        ? `<div class="muscle-row"><span class="muscle-row-label">Вспомогательные:</span>${sec.map((m) => `<span class="muscle-pill secondary">${escapeHtml(m)}</span>`).join('')}</div>`
+        : '';
+
+      return `
+        <div class="muscles-panel">
+          <p class="muscles-panel-title">Какие мышцы работают</p>
+          ${primHtml}
+          ${secHtml}
+        </div>
+      `;
     }
 
     function renderDayView() {
       const day = state.schedule[state.selectedDay];
-      if (editMode) {
-        renderEditDayView(day);
-        return;
-      }
+      if (editMode) { renderEditDayView(day); return; }
 
       const st = getDayStats(day);
-      const todaySaved = findTodayEntryForDay(day.id);
       const container = document.getElementById('app-content');
 
       let html = `
@@ -1867,16 +2031,14 @@
               <h2 class="day-title">${escapeHtml(day.full)} — ${escapeHtml(day.title)}</h2>
               <p class="day-meta">Ориентир: ${escapeHtml(day.duration)} · ${day.exercises.length} упр.</p>
             </div>
-            <button class="btn btn-sm" id="enter-edit-btn" title="Редактировать упражнения этого дня">${ICONS.edit} Изменить</button>
+            <button class="btn btn-sm" id="enter-edit-btn">${ICONS.edit} Изменить</button>
           </div>
           <div class="progress-wrap">
             <div class="progress-row">
               <span>Выполнено за день</span>
               <span class="tabular">${st.done} / ${st.total} (${st.pct}%)</span>
             </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width: ${st.pct}%;"></div>
-            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: ${st.pct}%;"></div></div>
           </div>
           <div class="stopwatch">
             <div class="sw-left">
@@ -1893,15 +2055,11 @@
 
       if (day.warmup) {
         const wKey = `${day.id}:warmup`;
-        const wChecked = Boolean(state.checked[wKey]);
         html += `
           <section class="card">
-            <div class="phase-row ${wChecked ? 'checked' : ''}" data-phase-key="${wKey}">
+            <div class="phase-row ${state.checked[wKey] ? 'checked' : ''}" data-phase-key="${wKey}">
               <div class="check-box">${ICONS.check}</div>
-              <div>
-                <p class="phase-title">Разминка</p>
-                <p class="phase-desc">${escapeHtml(day.warmup)}</p>
-              </div>
+              <div><p class="phase-title">Разминка</p><p class="phase-desc">${escapeHtml(day.warmup)}</p></div>
             </div>
           </section>
         `;
@@ -1914,11 +2072,9 @@
           const isChecked = Boolean(state.checked[sKey]);
           setButtons.push(`
             <button class="set-btn ${isChecked ? 'checked' : ''}" type="button"
-              data-set-key="${sKey}"
-              data-rest="${ex.rest}"
-              data-ex-name="${escapeHtml(ex.name)}">
+              data-set-key="${sKey}" data-rest="${ex.rest}" data-ex-name="${escapeHtml(ex.name)}">
               <span class="s-num">Подход ${i}</span>
-              <span class="s-reps tabular">${isChecked ? 'Готово' : escapeHtml(ex.reps)}</span>
+              <span class="s-reps tabular">${isChecked ? `${ICONS.check} Готово` : escapeHtml(ex.reps)}</span>
             </button>
           `);
         }
@@ -1927,9 +2083,13 @@
           ? `<button class="spec-pill clickable tabular" type="button" data-manual-rest="${ex.rest}" data-ex-name="${escapeHtml(ex.name)}">${ICONS.clock} Отдых ${ex.rest} с</button>`
           : `<span class="spec-pill">Без отдыха</span>`;
 
-        const workTimerBtn = ex.workTimer && ex.workTimer > 0
+        const workBtn = ex.workTimer && ex.workTimer > 0
           ? `<button class="spec-pill clickable work-pill tabular" type="button" data-work-timer="${ex.workTimer}" data-ex-name="${escapeHtml(ex.name)}">${ICONS.play} Подход ${ex.workTimer >= 60 ? Math.round(ex.workTimer / 60) + ' мин' : ex.workTimer + ' с'}</button>`
-          : `<button class="spec-pill clickable tabular" type="button" data-work-timer="30" data-ex-name="${escapeHtml(ex.name)}" title="Запустить таймер подхода на 30 сек">${ICONS.play} Таймер 30 с</button>`;
+          : `<button class="spec-pill clickable tabular" type="button" data-work-timer="30" data-ex-name="${escapeHtml(ex.name)}">${ICONS.play} Таймер 30 с</button>`;
+
+        const primaryBadges = Array.isArray(ex.primaryMuscles) && ex.primaryMuscles.length > 0
+          ? `<div class="ex-muscles-badges">${ex.primaryMuscles.map((m) => `<span class="ex-muscle-tag">${escapeHtml(m)}</span>`).join('')}</div>`
+          : '';
 
         html += `
           <article class="card">
@@ -1937,19 +2097,18 @@
               <div>
                 <div class="ex-num">Упражнение ${exIdx + 1}</div>
                 <h3 class="ex-name">${escapeHtml(ex.name)}</h3>
+                ${primaryBadges}
                 <div class="ex-specs">
                   <span class="spec-pill tabular">${ex.sets} × ${escapeHtml(ex.reps)}</span>
                   ${restBtn}
-                  ${workTimerBtn}
+                  ${workBtn}
                 </div>
               </div>
             </div>
             <div class="sets-grid">${setButtons.join('')}</div>
             <details class="tip-box">
-              <summary>
-                <span>Техника и совет</span>
-                ${ICONS.chev}
-              </summary>
+              <summary><span>Техника и совет</span>${ICONS.chev}</summary>
+              ${renderMusclesPanel(ex)}
               <p class="tip-content">${escapeHtml(ex.tip)}</p>
             </details>
           </article>
@@ -1958,82 +2117,67 @@
 
       if (day.cooldown) {
         const cKey = `${day.id}:cooldown`;
-        const cChecked = Boolean(state.checked[cKey]);
         html += `
           <section class="card">
-            <div class="phase-row ${cChecked ? 'checked' : ''}" data-phase-key="${cKey}">
+            <div class="phase-row ${state.checked[cKey] ? 'checked' : ''}" data-phase-key="${cKey}">
               <div class="check-box">${ICONS.check}</div>
-              <div>
-                <p class="phase-title">Заминка</p>
-                <p class="phase-desc">${escapeHtml(day.cooldown)}</p>
-              </div>
+              <div><p class="phase-title">Заминка</p><p class="phase-desc">${escapeHtml(day.cooldown)}</p></div>
             </div>
           </section>
         `;
       }
 
-      const finishTitle = todaySaved ? 'Сохранено в историю' : 'Завершить тренировку';
-      const finishDesc = todaySaved
-        ? `Записано сегодня в ${formatTimeHHMM(todaySaved.timestamp)} · отметки недели сохраняются`
-        : 'Запишет занятие в календарь истории, не сбрасывая недельный счётчик';
-      const finishBtnLabel = todaySaved ? 'Обновить запись' : 'Сохранить в историю';
+      const todayStr = getLocalDateStr(new Date());
+      const savedToday = state.history.find((h) => h.date === todayStr && h.dayId === day.id);
+      const savedTimeStr = savedToday
+        ? new Date(savedToday.timestamp).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+        : '';
 
       html += `
         <section class="card finish-card">
           <div class="finish-text">
-            <h4>${finishTitle}</h4>
-            <p>${finishDesc}</p>
+            <h4>Завершить тренировку</h4>
+            ${savedToday
+              ? `<p class="finish-status tabular">Сохранено сегодня в ${savedTimeStr} — недельный прогресс сохранён</p>`
+              : `<p>Сохранит тренировку в историю и календарь, не сбрасывая недельный счётчик</p>`}
           </div>
-          <button class="btn btn-done" id="finish-day-btn">${finishBtnLabel}</button>
+          <button class="btn btn-done" id="finish-day-btn">${savedToday ? 'Обновить запись' : 'Сохранить в историю'}</button>
         </section>
-
         <div class="footer-actions">
           <button class="btn btn-ghost" id="reset-day-btn">Сбросить этот день</button>
           <button class="btn btn-ghost" id="reset-week-btn">Сбросить всю неделю</button>
         </div>
       `;
-
       container.innerHTML = html;
 
       document.getElementById('enter-edit-btn').addEventListener('click', () => { editMode = true; render(); });
       document.getElementById('sw-toggle').addEventListener('click', toggleStopwatch);
       document.getElementById('sw-reset').addEventListener('click', resetStopwatch);
-      document.getElementById('finish-day-btn').addEventListener('click', () => saveDayToHistory(day));
+      document.getElementById('finish-day-btn').addEventListener('click', () => finishAndSaveDay(day));
       document.getElementById('reset-day-btn').addEventListener('click', () => resetDay(day));
       document.getElementById('reset-week-btn').addEventListener('click', resetWeek);
 
-      container.querySelectorAll('[data-phase-key]').forEach((el) => {
-        el.addEventListener('click', () => toggleKey(el.dataset.phaseKey, 0, ''));
-      });
-
-      container.querySelectorAll('[data-set-key]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          toggleKey(btn.dataset.setKey, Number(btn.dataset.rest), btn.dataset.exName);
-        });
-      });
-
-      container.querySelectorAll('[data-manual-rest]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          startCountdown(Number(btn.dataset.manualRest), btn.dataset.exName, 'rest');
-        });
-      });
-
-      container.querySelectorAll('[data-work-timer]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          startCountdown(Number(btn.dataset.workTimer), btn.dataset.exName, 'work');
-        });
-      });
+      container.querySelectorAll('[data-phase-key]').forEach((el) => el.addEventListener('click', () => toggleKey(el.dataset.phaseKey, 0, '')));
+      container.querySelectorAll('[data-set-key]').forEach((btn) => btn.addEventListener('click', () => toggleKey(btn.dataset.setKey, Number(btn.dataset.rest), btn.dataset.exName)));
+      container.querySelectorAll('[data-manual-rest]').forEach((btn) => btn.addEventListener('click', () => startCountdown(Number(btn.dataset.manualRest), btn.dataset.exName, 'rest')));
+      container.querySelectorAll('[data-work-timer]').forEach((btn) => btn.addEventListener('click', () => startCountdown(Number(btn.dataset.workTimer), btn.dataset.exName, 'work')));
     }
 
     function renderWeekView() {
       const container = document.getElementById('app-content');
       let totalDone = 0, totalAll = 0;
-      state.schedule.forEach((d) => {
-        const s = getDayStats(d);
-        totalDone += s.done;
-        totalAll += s.total;
-      });
+      state.schedule.forEach((d) => { const s = getDayStats(d); totalDone += s.done; totalAll += s.total; });
       const weekPct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+
+      const muscleMapCards = WEEKLY_MUSCLE_MAP.map((m) => `
+        <div class="mm-item">
+          <div class="mm-head">
+            <span class="mm-name">${escapeHtml(m.group)}</span>
+            <span class="mm-days">${escapeHtml(m.days)}</span>
+          </div>
+          <p class="mm-ex">${escapeHtml(m.exercises)}</p>
+        </div>
+      `).join('');
 
       let html = `
         <section class="card">
@@ -2041,186 +2185,185 @@
             <span style="font-weight:600; color:var(--text);">Прогресс текущей недели</span>
             <span class="tabular">${totalDone} / ${totalAll} (${weekPct}%)</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${weekPct}%;"></div>
-          </div>
+          <div class="progress-track"><div class="progress-fill" style="width: ${weekPct}%;"></div></div>
+        </section>
+
+        <section class="card">
+          <details class="tip-box" style="margin-top:0; border-top:none; padding-top:0;">
+            <summary>
+              <span style="color:var(--text); font-weight:600;">Карта всех мышечных групп недели</span>
+              ${ICONS.chev}
+            </summary>
+            <div class="muscle-map-grid">${muscleMapCards}</div>
+          </details>
         </section>
       `;
 
       state.schedule.forEach((day, idx) => {
         const st = getDayStats(day);
         const isDone = st.done === st.total && st.total > 0;
-        const badgeText = isDone ? 'Выполнено' : `${day.duration} · ${st.done}/${st.total}`;
-        const itemsHtml = day.exercises.map((ex) => {
-          const restTxt = ex.rest > 0 ? ` · отд. ${ex.rest}с` : '';
-          return `
-            <li class="week-ex-item">
-              <span>${escapeHtml(ex.name)}</span>
-              <span class="tabular">${ex.sets}×${escapeHtml(ex.reps)}${restTxt}</span>
-            </li>
-          `;
-        }).join('');
-
+        const itemsHtml = day.exercises.map((ex) => `
+          <li class="week-ex-item">
+            <span>${escapeHtml(ex.name)}</span>
+            <span class="tabular">${ex.sets}×${escapeHtml(ex.reps)}${ex.rest > 0 ? ` · отд. ${ex.rest}с` : ''}</span>
+          </li>
+        `).join('');
         html += `
           <article class="week-card" data-open-day="${idx}">
             <div class="week-card-top">
               <h3 class="week-card-title">${escapeHtml(day.full)} — ${escapeHtml(day.title)}</h3>
-              <span class="week-card-badge tabular ${isDone ? 'is-done' : ''}">${escapeHtml(badgeText)}</span>
+              <span class="week-card-badge tabular ${isDone ? 'is-done' : ''}">${isDone ? 'Выполнено' : `${escapeHtml(day.duration)} · ${st.done}/${st.total}`}</span>
             </div>
             <ul class="week-ex-list">${itemsHtml}</ul>
           </article>
         `;
       });
 
-      html += `
-        <div class="footer-actions" style="justify-content:flex-end;">
-          <button class="btn btn-ghost" id="reset-week-btn">Сбросить текущую неделю</button>
-        </div>
-      `;
-
+      html += `<div class="footer-actions" style="justify-content:flex-end;"><button class="btn btn-ghost" id="reset-week-btn">Сбросить текущую неделю</button></div>`;
       container.innerHTML = html;
-      container.querySelectorAll('[data-open-day]').forEach((card) => {
-        card.addEventListener('click', () => {
-          state.selectedDay = Number(card.dataset.openDay);
-          state.view = 'day';
-          editMode = false;
-          saveState();
-          render();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
+
+      container.querySelectorAll('[data-open-day]').forEach((card) => card.addEventListener('click', () => {
+        state.selectedDay = Number(card.dataset.openDay); state.view = 'day'; editMode = false;
+        saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
       document.getElementById('reset-week-btn').addEventListener('click', resetWeek);
-    }
-
-    function renderHistoryEntryHtml(h) {
-      const dur = h.durationSec > 0 ? ` · ${formatMMSS(h.durationSec)}` : '';
-      const exLines = (h.exercises || []).map((ex) => {
-        if (typeof ex.doneSets === 'number') {
-          return `<li><strong>${escapeHtml(ex.name)}:</strong> <span class="tabular">${ex.doneSets}/${ex.totalSets} подх. (${escapeHtml(ex.reps || '')})</span></li>`;
-        }
-        // Compatibility with older history format
-        if (Array.isArray(ex.sets)) {
-          const sTxt = ex.sets.map((s) => (s.reps || '✓') + (s.weight && Number(s.weight) > 0 ? ` (${s.weight}кг)` : '')).join(', ');
-          return `<li><strong>${escapeHtml(ex.name)}:</strong> <span class="tabular">${escapeHtml(sTxt)}</span></li>`;
-        }
-        return '';
-      }).join('');
-
-      return `
-        <div class="hist-item">
-          <div class="hist-head">
-            <div>
-              <p class="hist-title">${escapeHtml(h.dayTitle)}</p>
-              <p class="hist-sub tabular">${escapeHtml(formatRuDate(h.date))}${dur} · ${h.completedSets}/${h.totalSets}</p>
-            </div>
-            <button class="btn btn-ghost btn-sm" data-del-hist="${escapeHtml(h.id)}" title="Удалить запись">Удалить</button>
-          </div>
-          ${exLines ? `<ul class="hist-ex">${exLines}</ul>` : ''}
-        </div>
-      `;
     }
 
     function renderHistoryView() {
       const container = document.getElementById('app-content');
       const streak = computeStreak();
-      const totalWorkouts = state.history.length;
 
       const today = new Date();
+      today.setHours(0, 0, 0, 0);
       const todayStr = getLocalDateStr(today);
-      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
-      const workoutsInViewedMonth = state.history.filter((h) => (h.date || '').startsWith(monthPrefix)).length;
+      const isCurrentMonth = (calYear === today.getFullYear() && calMonth === today.getMonth());
 
-      // Group history by date
       const entriesByDate = {};
       state.history.forEach((h) => {
         if (!entriesByDate[h.date]) entriesByDate[h.date] = [];
         entriesByDate[h.date].push(h);
       });
 
-      // Build monthly calendar cells (Monday = 0 .. Sunday = 6)
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-`;
+      const monthWorkouts = state.history.filter((h) => h.date && h.date.startsWith(monthPrefix)).length;
+
+      const MONTH_NAMES = [
+        'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+        'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+      ];
+
       const firstOfMonth = new Date(calYear, calMonth, 1);
       const startOffset = (firstOfMonth.getDay() + 6) % 7;
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
 
-      const cells = [];
-      for (let i = 0; i < startOffset; i++) {
-        cells.push('<div class="cal-cell empty"></div>');
-      }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const hasW = Boolean(entriesByDate[ds] && entriesByDate[ds].length > 0);
-        const isToday = ds === todayStr;
-        const isSelected = ds === calSelectedDate;
-        const isFuture = ds > todayStr;
+      const calCells = [];
+      for (let i = 0; i < totalCells; i++) {
+        const dayNum = i - startOffset + 1;
+        if (dayNum < 1 || dayNum > daysInMonth) {
+          calCells.push('<div class="cal-day empty" aria-hidden="true"></div>');
+          continue;
+        }
+        const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        const hasWorkout = Boolean(entriesByDate[ds] && entriesByDate[ds].length > 0);
+        const cls = ['cal-day', 'tabular'];
+        if (hasWorkout) cls.push('has-workout');
+        if (ds === todayStr) cls.push('today');
+        if (ds === calSelectedDate) cls.push('selected');
+        if (ds > todayStr && !hasWorkout) cls.push('future');
 
-        const cls = ['cal-cell', 'tabular'];
-        if (hasW) cls.push('has-workout');
-        if (isToday) cls.push('is-today');
-        if (isSelected) cls.push('is-selected');
-        if (isFuture && !hasW) cls.push('future');
-
-        cells.push(`
+        calCells.push(`
           <button class="${cls.join(' ')}" type="button" data-cal-date="${ds}">
-            <span>${d}</span>
-            ${hasW ? '<span class="cal-dot"></span>' : ''}
+            <span>${dayNum}</span>
+            <span class="cal-dot"></span>
           </button>
         `);
       }
 
-      const selectedEntries = entriesByDate[calSelectedDate] || [];
-      const selectedHtml = selectedEntries.length > 0
-        ? selectedEntries.map(renderHistoryEntryHtml).join('')
-        : `<p style="font-size:13px; color:var(--text-secondary); margin:4px 0 0;">За эту дату тренировок нет.</p>`;
+      let selectedDetailHtml = '';
+      if (calSelectedDate) {
+        const [sy, sm, sd] = calSelectedDate.split('-').map(Number);
+        const selDateLabel = new Date(sy, sm - 1, sd).toLocaleDateString('ru-RU', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        });
+        const dayEntries = entriesByDate[calSelectedDate] || [];
+        const dayEntriesHtml = dayEntries.length === 0
+          ? '<p class="cal-empty-msg">В этот день тренировок не было</p>'
+          : dayEntries.map((h) => {
+              const exLines = (h.exercises || []).map((ex) => {
+                const info = typeof ex.doneSets === 'number'
+                  ? `${ex.doneSets}/${ex.totalSets} подх. (${ex.reps || ''})`
+                  : `${(ex.sets || []).length} подх.`;
+                return `<li><strong>${escapeHtml(ex.name)}:</strong> <span class="tabular">${escapeHtml(info)}</span></li>`;
+              }).join('');
+              return `
+                <div class="hist-item">
+                  <p class="hist-title">${escapeHtml(h.dayTitle)}</p>
+                  <p class="hist-sub tabular">${h.durationSec > 0 ? formatMMSS(h.durationSec) + ' · ' : ''}${h.completedSets}/${h.totalSets} отм.</p>
+                  ${exLines ? `<ul class="hist-ex">${exLines}</ul>` : ''}
+                </div>
+              `;
+            }).join('');
 
-      const recentHtml = state.history.length === 0
+        selectedDetailHtml = `
+          <div class="cal-detail">
+            <div class="cal-detail-head">
+              <p class="cal-detail-date">${escapeHtml(selDateLabel)}</p>
+              <button class="btn btn-ghost btn-sm" id="cal-close-detail" type="button">Закрыть</button>
+            </div>
+            ${dayEntriesHtml}
+          </div>
+        `;
+      }
+
+      const histHtml = state.history.length === 0
         ? `<p style="font-size:13.5px; color:var(--text-secondary); margin:4px 0;">Пока нет сохранённых тренировок. После занятия нажми «Сохранить в историю» внизу дня.</p>`
-        : state.history.slice(0, 15).map(renderHistoryEntryHtml).join('');
+        : state.history.slice(0, 20).map((h) => {
+            const exLines = (h.exercises || []).map((ex) => {
+              const info = typeof ex.doneSets === 'number'
+                ? `${ex.doneSets}/${ex.totalSets} подх. (${ex.reps || ''})`
+                : `${(ex.sets || []).length} подх.`;
+              return `<li><strong>${escapeHtml(ex.name)}:</strong> <span class="tabular">${escapeHtml(info)}</span></li>`;
+            }).join('');
+            return `
+              <div class="hist-item">
+                <div class="hist-head">
+                  <div>
+                    <p class="hist-title">${escapeHtml(h.dayTitle)}</p>
+                    <p class="hist-sub tabular">${escapeHtml(h.date)}${h.durationSec > 0 ? ' · ' + formatMMSS(h.durationSec) : ''} · ${h.completedSets}/${h.totalSets}</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-del-hist="${escapeHtml(h.id)}">Удалить</button>
+                </div>
+                ${exLines ? `<ul class="hist-ex">${exLines}</ul>` : ''}
+              </div>
+            `;
+          }).join('');
 
       container.innerHTML = `
         <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val tabular">${streak}</div>
-            <div class="stat-lbl">Дней подряд</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val tabular">${totalWorkouts}</div>
-            <div class="stat-lbl">Тренировок</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val tabular">${workoutsInViewedMonth}</div>
-            <div class="stat-lbl">В этом месяце</div>
-          </div>
+          <div class="stat-box"><div class="stat-val tabular">${streak}</div><div class="stat-lbl">Дней подряд</div></div>
+          <div class="stat-box"><div class="stat-val tabular">${state.history.length}</div><div class="stat-lbl">Тренировок</div></div>
+          <div class="stat-box"><div class="stat-val tabular">${monthWorkouts}</div><div class="stat-lbl">В этом месяце</div></div>
         </div>
-
         <section class="card">
           <div class="cal-header">
-            <h3 class="cal-month-title">${MONTHS_NOM[calMonth]} ${calYear}</h3>
+            <h3 class="cal-title">${MONTH_NAMES[calMonth]} ${calYear}</h3>
             <div class="cal-nav">
-              <button class="cal-nav-btn" type="button" id="cal-prev" aria-label="Предыдущий месяц">‹</button>
-              <button class="cal-nav-btn" type="button" id="cal-today">Сегодня</button>
-              <button class="cal-nav-btn" type="button" id="cal-next" aria-label="Следующий месяц">›</button>
+              ${!isCurrentMonth ? '<button class="btn btn-sm" id="cal-today" type="button">Сегодня</button>' : ''}
+              <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="Предыдущий месяц">‹</button>
+              <button class="cal-nav-btn" id="cal-next" type="button" aria-label="Следующий месяц">›</button>
             </div>
           </div>
           <div class="cal-weekdays">
             <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
           </div>
-          <div class="cal-grid">${cells.join('')}</div>
-          <div class="cal-selected-box">
-            <div class="cal-selected-head">
-              <p class="cal-selected-date">${escapeHtml(formatRuDate(calSelectedDate))}</p>
-            </div>
-            ${selectedHtml}
-          </div>
+          <div class="cal-grid">${calCells.join('')}</div>
+          ${selectedDetailHtml}
         </section>
-
-        <section class="card">
-          <h3 style="margin:0 0 10px; font-size:15.5px; font-weight:650;">Последние тренировки</h3>
-          ${recentHtml}
-        </section>
-
+        <section class="card"><h3 style="margin:0 0 10px; font-size:15.5px; font-weight:650;">Последние тренировки</h3>${histHtml}</section>
         <section class="card">
           <h3 style="margin:0 0 4px; font-size:15.5px; font-weight:650;">Резервная копия данных</h3>
-          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Все записи хранятся в браузере на этом устройстве. Скачай файл копии, чтобы не потерять прогресс при очистке кеша или смене телефона.</p>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Все записи хранятся в браузере. Скачай файл копии, чтобы не потерять прогресс при очистке кеша или смене телефона.</p>
           <div class="backup-row">
             <button class="btn btn-primary" id="export-btn">Экспорт в JSON</button>
             <button class="btn" id="import-btn">Импорт из JSON</button>
@@ -2231,41 +2374,47 @@
       document.getElementById('cal-prev').addEventListener('click', () => {
         calMonth--;
         if (calMonth < 0) { calMonth = 11; calYear--; }
+        calSelectedDate = null;
         renderHistoryView();
       });
       document.getElementById('cal-next').addEventListener('click', () => {
         calMonth++;
         if (calMonth > 11) { calMonth = 0; calYear++; }
+        calSelectedDate = null;
         renderHistoryView();
       });
-      document.getElementById('cal-today').addEventListener('click', () => {
-        const n = new Date();
-        calYear = n.getFullYear();
-        calMonth = n.getMonth();
-        calSelectedDate = getLocalDateStr(n);
-        renderHistoryView();
-      });
-
+      const calTodayBtn = document.getElementById('cal-today');
+      if (calTodayBtn) {
+        calTodayBtn.addEventListener('click', () => {
+          calYear = today.getFullYear();
+          calMonth = today.getMonth();
+          calSelectedDate = todayStr;
+          renderHistoryView();
+        });
+      }
       container.querySelectorAll('[data-cal-date]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          calSelectedDate = btn.dataset.calDate;
+          const d = btn.dataset.calDate;
+          calSelectedDate = (calSelectedDate === d) ? null : d;
           renderHistoryView();
         });
       });
+      const closeDetailBtn = document.getElementById('cal-close-detail');
+      if (closeDetailBtn) {
+        closeDetailBtn.addEventListener('click', () => {
+          calSelectedDate = null;
+          renderHistoryView();
+        });
+      }
 
       document.getElementById('export-btn').addEventListener('click', exportBackup);
-      document.getElementById('import-btn').addEventListener('click', () => {
-        document.getElementById('import-file-input').click();
-      });
-
-      container.querySelectorAll('[data-del-hist]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (!confirm('Удалить эту запись из истории?')) return;
+      document.getElementById('import-btn').addEventListener('click', () => document.getElementById('import-file-input').click());
+      container.querySelectorAll('[data-del-hist]').forEach((btn) => btn.addEventListener('click', () => {
+        askConfirm('Удалить запись?', 'Эта тренировка будет удалена из журнала и календаря.', () => {
           state.history = state.history.filter((h) => h.id !== btn.dataset.delHist);
-          saveState();
-          render();
+          saveState(); render(); showToast('Запись удалена');
         });
-      });
+      }));
     }
 
     function render() {
@@ -2279,47 +2428,21 @@
     }
 
     // =========================================================
-    // 8. GLOBAL EVENTS & BOOT
+    // 7. ГЛОБАЛЬНЫЕ ОБРАБОТЧИКИ И ЗАПУСК
     // =========================================================
-    document.getElementById('view-day-btn').addEventListener('click', () => {
-      state.view = 'day'; editMode = false; saveState(); render();
-    });
-    document.getElementById('view-week-btn').addEventListener('click', () => {
-      state.view = 'week'; editMode = false; saveState(); render();
-    });
-    document.getElementById('view-history-btn').addEventListener('click', () => {
-      state.view = 'history'; editMode = false; saveState(); render();
-    });
+    document.getElementById('view-day-btn').addEventListener('click', () => { state.view = 'day'; editMode = false; saveState(); render(); });
+    document.getElementById('view-week-btn').addEventListener('click', () => { state.view = 'week'; editMode = false; saveState(); render(); });
+    document.getElementById('view-history-btn').addEventListener('click', () => { state.view = 'history'; editMode = false; saveState(); render(); });
 
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
-      applyTheme();
-    });
-
-    document.getElementById('sound-toggle').addEventListener('click', () => {
-      state.sound = !state.sound;
-      saveState();
-      applySoundIcon();
-      showToast(state.sound ? 'Звук таймера включён' : 'Звук таймера выключен');
-    });
-
-    document.getElementById('wakelock-toggle').addEventListener('click', () => {
-      state.wakeLockPref = !state.wakeLockPref;
-      saveState();
-      syncWakeLock();
-      showToast(state.wakeLockPref ? 'Экран не будет гаснуть' : 'Обычное выключение экрана');
-    });
+    document.getElementById('theme-toggle').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
+    document.getElementById('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; saveState(); applySoundIcon(); showToast(state.sound ? 'Звук таймера включён' : 'Звук таймера выключен'); });
+    document.getElementById('wakelock-toggle').addEventListener('click', () => { state.wakeLockPref = !state.wakeLockPref; saveState(); syncWakeLock(); showToast(state.wakeLockPref ? 'Экран не будет гаснуть' : 'Обычное выключение экрана'); });
 
     document.getElementById('timer-minus').addEventListener('click', () => adjustCountdown(-15));
     document.getElementById('timer-plus').addEventListener('click', () => adjustCountdown(15));
     document.getElementById('timer-pause').addEventListener('click', toggleCountdownPause);
     document.getElementById('timer-close').addEventListener('click', closeCountdown);
-
-    document.getElementById('import-file-input').addEventListener('change', (e) => {
-      handleImportFile(e.target.files[0]);
-      e.target.value = '';
-    });
+    document.getElementById('import-file-input').addEventListener('change', (e) => { handleImportFile(e.target.files[0]); e.target.value = ''; });
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -2327,10 +2450,14 @@
       });
     }
 
-    applyTheme();
-    applySoundIcon();
-    syncWakeLock();
-    render();
+    try {
+      applyTheme();
+      applySoundIcon();
+      syncWakeLock();
+      render();
+    } catch (e) {
+      console.error('Ошибка инициализации:', e);
+    }
   </script>
 </body>
 </html>
